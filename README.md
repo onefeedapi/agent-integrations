@@ -29,6 +29,42 @@
 
 仅用公开关键词、账号或作品编号。不要提交客户名单、私信或密钥。查询参数会发送给 OneFeedAPI 并可能记录在用量日志中。真实请求按次计费，空结果和部分失败也可能计费。每个新页面使用独立的幂等标识，24 小时内完全相同的重放才可复用。关闭自动重试，超时先核对账本。每次限价不能代替总预算，在工作流外层设置总额和人工确认节点。技能指令不能强制阻止模型操作。切勿把共用密钥放进公开机器人。
 
+## 如何让智能体查小红书笔记评论？如何控制费用？
+
+先用笔记编号或链接确定目标，再选时间或热度排序。若只想知道能查什么、一次多少钱，下列命令无需密钥，也不会抓取评论。
+
+```sh
+npx -y onefeedapi@0.1.1 describe xiaohongshu.notes.comments.list
+```
+
+2026-12-15 用公开 CLI 读取的接口说明如下。价格可能调整，每次运行前应重新查看。
+
+| 问题 | 接口说明 |
+|---|---|
+| 请求路径 | `GET /v1/xiaohongshu/notes/comments/list` |
+| 如何指定笔记？ | 用 `id` 传 24 位十六进制编号，或用 `url` 传笔记链接、分享文案或短链。 |
+| 能按点赞量看评论吗？ | `sort=popular` 按热度排列，默认 `latest` 按时间倒序。 |
+| 能自动翻到下一页吗？ | 本次参数表只列出 id、url、sort。不要自行添加 page 或 cursor，也不要将一批结果称为全量评论。 |
+| 费用是多少？ | 本次元数据中 price 和 max_charge 均为 0.02 美元。没有执行付费请求，无法据此判断结果条数或实际扣款。 |
+
+给智能体的试用指令
+
+> 只用 find 和 describe 查小红书笔记评论接口。列出参数、排序、分页限制和美元单次上限。不要执行 call、不要索取密钥，等我确认。
+
+### 在不同客户端如何配置？
+
+- **OpenClaw** 可先合并 [只读配置](openclaw/preview.json)，检查工具列表只包含 find 和 describe。若出现 call，先停用连接检查配置。
+- **Dify** 在私有工作流运行 describe_api，将 capability 填为 `xiaohongshu.notes.comments.list`。在人工确认前不要连接 fetch_page。凭据仅放在工具提供方的安全配置中。
+- **扣子** 的 [OpenAPI 文件](coze/openapi.json) 包含实际数据工具。先在外部运行上面的查价命令。只有支持按用户鉴权、限价和幂等请求头的工作空间才适合开启查询。
+- **WorkBuddy** 的 [连接器包](packages/workbuddy-onefeedapi.zip) 用于开发者导入。提交前应在测试环境检查密钥字段、工具权限和错误提示。
+- **DeepSeek Harness** 可从 [npm](https://www.npmjs.com/package/@onefeedapi/dsh/v/0.1.0) 安装 [OneFeedAPI 连接器](https://github.com/onefeedapi/dsh-onefeedapi)。先在无密钥环境试用上述指令。
+
+[查看评论 API 文档](https://onefeedapi.com/zh/apis/xiaohongshu/notes/comments/list/?utm_source=github&utm_medium=referral&utm_campaign=agent_comments) · [核对最新报价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent_comments)
+
+### How can an agent inspect Xiaohongshu comments without fetching live data?
+
+Run the CLI command above to inspect the schema and price. Use a note ID or URL and choose latest or popular. The inspected schema did not expose a pagination parameter. Treat the results as a sample. Require explicit approval before any billable request.
+
 ## English quick start
 
 Start with the read-only OpenClaw preview or use the [DeepSeek Harness connector](https://github.com/onefeedapi/dsh-onefeedapi). Ask for parameters and the maximum cost without running any live queries. Configure a dedicated limited key only in a trusted client. Live calls send public query terms to OneFeedAPI and may be billed even for errors or empty results. Confirm each page, disable retries and check receipts. For Coze use private per-user Bearer credentials with both required headers. The WorkBuddy ZIP is a developer submission package.

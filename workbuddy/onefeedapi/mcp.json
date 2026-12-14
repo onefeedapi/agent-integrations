@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "onefeedapi": {
+      "type": "streamableHttp",
+      "url": "https://onefeedapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ONEFEED_API_KEY}"
+      },
+      "timeout": 150000
+    }
+  }
+}

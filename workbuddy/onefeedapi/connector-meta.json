@@ -1,0 +1,17 @@
+{
+  "name": "OneFeedAPI",
+  "name_zh": "OneFeedAPI 社媒数据",
+  "name_en": "OneFeedAPI",
+  "description": "检索公开社媒内容，按次计费",
+  "description_zh": "按关键词查询公开笔记、视频和评论，实时查询按次收费。",
+  "description_en": "Search public posts, videos and comments. Live requests are metered.",
+  "source": "onefeedapi",
+  "examples_zh": [
+    "预览小红书选题查询费用，不执行查询"
+  ],
+  "examples_en": [
+    "Plan a Douyin trend brief without spending credits"
+  ],
+  "auth_mode": "token",
+  "minWorkbuddyVersion": "4.23.0"
+}

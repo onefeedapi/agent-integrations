@@ -1,0 +1,395 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "OneFeedAPI Social Research",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "https://onefeedapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/v1/xiaohongshu/notes/search": {
+      "get": {
+        "operationId": "xiaohongshu_notes_search",
+        "summary": "Xiaohongshu note search",
+        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Search term"
+          },
+          {
+            "name": "X-Max-Price",
+            "in": "header",
+            "required": true,
+            "description": "User-approved USD cap per request. Stop without approval.",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{0,5}[1-9]|[1-9][0-9]{0,6}(\\.[0-9]{1,6})?)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Unique per request. Preserve for identical replay only.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result and metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error and billing information if available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/douyin/videos/search": {
+      "get": {
+        "operationId": "douyin_videos_search",
+        "summary": "Douyin video search",
+        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Search term"
+          },
+          {
+            "name": "X-Max-Price",
+            "in": "header",
+            "required": true,
+            "description": "User-approved USD cap per request. Stop without approval.",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{0,5}[1-9]|[1-9][0-9]{0,6}(\\.[0-9]{1,6})?)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Unique per request. Preserve for identical replay only.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result and metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error and billing information if available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/douyin/trends/list": {
+      "get": {
+        "operationId": "douyin_trends_list",
+        "summary": "Douyin hot search board",
+        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "parameters": [
+          {
+            "name": "X-Max-Price",
+            "in": "header",
+            "required": true,
+            "description": "User-approved USD cap per request. Stop without approval.",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{0,5}[1-9]|[1-9][0-9]{0,6}(\\.[0-9]{1,6})?)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Unique per request. Preserve for identical replay only.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result and metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error and billing information if available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/xiaohongshu/notes/comments/list": {
+      "get": {
+        "operationId": "xiaohongshu_notes_comments_list",
+        "summary": "Xiaohongshu note comments",
+        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Public identifier as a string"
+          },
+          {
+            "name": "X-Max-Price",
+            "in": "header",
+            "required": true,
+            "description": "User-approved USD cap per request. Stop without approval.",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{0,5}[1-9]|[1-9][0-9]{0,6}(\\.[0-9]{1,6})?)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Unique per request. Preserve for identical replay only.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result and metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error and billing information if available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/wechat_mp/accounts/articles/list": {
+      "get": {
+        "operationId": "wechat_mp_accounts_articles_list",
+        "summary": "WeChat Official Account articles",
+        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Public identifier as a string"
+          },
+          {
+            "name": "X-Max-Price",
+            "in": "header",
+            "required": true,
+            "description": "User-approved USD cap per request. Stop without approval.",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{0,5}[1-9]|[1-9][0-9]{0,6}(\\.[0-9]{1,6})?)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Unique per request. Preserve for identical replay only.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result and metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error and billing information if available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/douyin/xingtu/creators/search": {
+      "get": {
+        "operationId": "douyin_xingtu_creators_search",
+        "summary": "Douyin Xingtu creator search",
+        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Search term"
+          },
+          {
+            "name": "X-Max-Price",
+            "in": "header",
+            "required": true,
+            "description": "User-approved USD cap per request. Stop without approval.",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0\\.[0-9]{0,5}[1-9]|[1-9][0-9]{0,6}(\\.[0-9]{1,6})?)$"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "description": "Unique per request. Preserve for identical replay only.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Result and metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error and billing information if available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

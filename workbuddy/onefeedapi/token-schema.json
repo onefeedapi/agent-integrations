@@ -1,0 +1,15 @@
+{
+  "title": "连接 OneFeedAPI",
+  "title_en": "Connect OneFeedAPI",
+  "description": "请使用专用低额度密钥。查询可能收费。",
+  "description_en": "Use a dedicated limited key. Live requests can incur charges.",
+  "docUrl": "https://onefeedapi.com/console/",
+  "fields": [
+    {
+      "key": "ONEFEED_API_KEY",
+      "label": "OneFeedAPI Key",
+      "type": "password",
+      "required": true
+    }
+  ]
+}

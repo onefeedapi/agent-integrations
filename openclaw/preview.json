@@ -1,0 +1,16 @@
+{
+  "mcp": {
+    "servers": {
+      "onefeedapi": {
+        "url": "https://onefeedapi.com/mcp",
+        "transport": "streamable-http",
+        "toolFilter": {
+          "include": [
+            "find",
+            "describe"
+          ]
+        }
+      }
+    }
+  }
+}

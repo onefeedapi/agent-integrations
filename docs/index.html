@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneFeedAPI · 社媒接口查找器 | Social API Finder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081019;color:#e9f4ff;font:16px/1.6 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 5%}a{color:#47efc3;text-decoration:none}a:hover{text-decoration:underline}nav,form,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}nav b{margin-right:auto;font-size:20px}h1{font-size:clamp(29px,5vw,52px);letter-spacing:-.04em;margin:50px 0 4px}p,small{color:#a8bed1}form{margin-top:28px}input,select,button{font:inherit;color:inherit;background:#142334;border:1px solid #36526b;padding:11px 14px;border-radius:9px;max-width:100%}input{flex:1 1 280px}button{cursor:pointer}button:hover{border-color:#47efc3}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:14px}article{border:1px solid #253749;background:#0e1a28;border-radius:14px;padding:20px;overflow-wrap:anywhere}h2{margin:0;font-size:19px}code{display:block;color:#60e9cc;margin:14px 0}footer{padding:25px 0;justify-content:center}button:disabled{opacity:.4;cursor:default}
+</style>
+<main><nav><b>◉ OneFeedAPI</b><a href="https://github.com/onefeedapi/agent-integrations/tree/main/postman">Postman</a><a href="https://onefeedapi.com/zh/console/?utm_source=api_finder&utm_medium=demo">控制台 ↗</a></nav>
+<h1>社媒接口查找器</h1>Social API Finder · 21 platforms
+<p>按任务、平台或参数查找接口。目录搜索免费，无需密钥。实时查询可能计费。</p>
+<form><input type="search" aria-label="关键词 Search" placeholder="小红书评论、Douyin、cursor…"><select aria-label="平台 Platform"><option value="">全部平台 · All</option></select><button type="reset">重置</button></form>
+<p role="status">正在加载目录…</p><section></section><footer><button id="prev">上一页</button><span></span><button id="next">下一页</button></footer>
+<small>2026-12-16 · GET 接口快照，价格与可用性请查看对应文档。 No live calls.</small></main>
+<script>
+const el=s=>document.querySelector(s), q=el('input'), platform=el('select'), area=el('section');
+let rows=[], page=0;
+function draw(){
+ const terms=q.value.trim().toLowerCase().split(/\s+/);
+ const found=rows.filter(r=>(!platform.value||r.platform===platform.value)&&terms.every(t=>[r.name,r.title,r.id,r.path,...r.params].join(' ').toLowerCase().includes(t)));
+ const count=Math.max(1,Math.ceil(found.length/12));
+ page=Math.max(0,Math.min(page,count-1));
+ el('[role=status]').textContent=found.length?found.length+' / '+rows.length+' 个接口':'未找到匹配接口，请尝试更短的词或重置筛选。';
+ area.replaceChildren();
+ for(const r of found.slice(page*12,page*12+12)){
+  const a=document.createElement('article');
+  function put(tag,text){const n=document.createElement(tag); n.textContent=text;a.append(n);return n}
+  put('h2',r.name);put('small',r.title);put('code','GET '+r.path);put('p','参数 · '+(r.params.join(', ')||'无'));
+  const link=put('a','文档与价格 · Docs ↗');link.href=r.doc+'?utm_source=api_finder&utm_medium=demo';link.target='_blank';link.rel='noopener noreferrer';area.append(a)
+ }
+ el('footer span').textContent=(page+1)+' / '+count;el('#prev').disabled=!page;el('#next').disabled=page+1>=count
+}
+el('form').onsubmit=e=>e.preventDefault();
+el('form').onreset=()=>{page=0;queueMicrotask(draw)};
+q.oninput=platform.onchange=()=>{page=0;draw()};
+for(const [id,n] of [['prev',-1],['next',1]])el('#'+id).onclick=()=>{page+=n;draw();el('form').scrollIntoView()};
+fetch('./catalog.json').then(x=>x.json()).then(data=>{rows=data;for(const p of [...new Set(rows.map(r=>r.platform))].sort())platform.add(new Option(p,p));draw()}).catch(()=>el('[role=status]').textContent='目录加载失败，请刷新页面。')
+</script></html>

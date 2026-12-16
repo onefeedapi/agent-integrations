@@ -1,5 +1,9 @@
 # OneFeedAPI · 社媒研究智能体工具
 
+[社媒接口查找器 · API Finder](https://onefeedapi.github.io/agent-integrations/) · [Postman 253 项 GET 请求](postman/) · [Open WebUI 工具](openwebui/) · [Streamlit 分析看板](streamlit/)
+
+查找器和示例分析无需密钥。Postman 实时请求可能计费。静态目录也可用 [Hugging Face Spaces](docs/) 部署。
+
 [5 个离线分析场景 · Dify 和 n8n 模板](workflows/)
 
 [中文文档](https://onefeedapi.com/zh/docs/) · [MCP](https://onefeedapi.com/mcp/) · [定价](https://onefeedapi.com/zh/pricing/) · [控制台](https://onefeedapi.com/console/)

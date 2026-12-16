@@ -1,0 +1,70 @@
+{
+  "name": "OneFeedAPI · 公众号文章简报",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "parameters": {},
+      "typeVersion": 1,
+      "id": "8bde9464-d337-58cc-8f9f-84120c4f6a6b",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sample",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"p1\",\n        \"title\": \"上周回顾\",\n        \"published_at\": \"2026-01-02T00:00:00Z\"\n      },\n      {\n        \"id\": \"p2\",\n        \"title\": \"本周新刊\",\n        \"published_at\": \"2026-01-09T00:00:00Z\"\n      }\n    ]\n  }\n}}];"
+      },
+      "typeVersion": 2,
+      "id": "4d002c6f-afc6-56e7-b51d-82bdccc567a9",
+      "position": [
+        270,
+        0
+      ]
+    },
+    {
+      "name": "Analyze",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "function analyze(input) {\n  if(input?.code && input.code!=='ok') throw Error('API error. Check the original response.');\n  const page=Array.isArray(input)?input:input?.data?.items;\n  if(!Array.isArray(page)||page.some(x=>!x||typeof x!=='object'||Array.isArray(x))) throw Error('Expected data.items or an array of objects');\n  const seen=new Set();\n  const rows=page.filter(x=>{if(!x.id)return true;if(seen.has(x.id))return false;seen.add(x.id);return true;});\n  const num=x=>Number.isFinite(x)&&x>=0;\n  const report=()=>{\nconst time=r=>Date.parse(r.published_at)||0;\nreturn rows.sort((a,b)=>time(b)-time(a)).slice(0,10)\n .map(r=>({id:r.id,title:r.title,date:r.published_at,url:/^https:\\/\\//i.test(r.url||'')?r.url:null}));\n  };\n  return {received:page.length,unique:rows.length,results:rows.length?report():[]};\n}\nreturn $input.all().map(item=>({json:analyze(item.json)}));"
+      },
+      "typeVersion": 2,
+      "id": "cf5b80cc-b221-5c6a-9a67-20a17d09170e",
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample": {
+      "main": [
+        [
+          {
+            "node": "Analyze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

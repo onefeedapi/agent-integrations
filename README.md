@@ -1,5 +1,7 @@
 # OneFeedAPI · 社媒研究智能体工具
 
+[5 个离线分析场景 · Dify 和 n8n 模板](workflows/)
+
 [中文文档](https://onefeedapi.com/zh/docs/) · [MCP](https://onefeedapi.com/mcp/) · [定价](https://onefeedapi.com/zh/pricing/) · [控制台](https://onefeedapi.com/console/)
 
 先试一句「只查小红书笔记搜索所需参数和费用，不执行付费请求」。下列为 OneFeedAPI 维护的社区接入包，市场审核和客户端兼容性需分别确认。

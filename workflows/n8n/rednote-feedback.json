@@ -1,0 +1,70 @@
+{
+  "name": "OneFeedAPI · 小红书评论问题分拣",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "parameters": {},
+      "typeVersion": 1,
+      "id": "33b0647e-5d17-57b0-8e53-3bebf0164ae0",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sample",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return [{json:{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"c1\",\n        \"text\": \"多少钱？\"\n      },\n      {\n        \"id\": \"c2\",\n        \"text\": \"何时发货\"\n      },\n      {\n        \"id\": \"c3\",\n        \"text\": \"how much\"\n      }\n    ]\n  }\n}}];"
+      },
+      "typeVersion": 2,
+      "id": "f160cae6-c80e-563a-8193-a64b1acf6c6e",
+      "position": [
+        270,
+        0
+      ]
+    },
+    {
+      "name": "Analyze",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "function analyze(input) {\n  if(input?.code && input.code!=='ok') throw Error('API error. Check the original response.');\n  const page=Array.isArray(input)?input:input?.data?.items;\n  if(!Array.isArray(page)||page.some(x=>!x||typeof x!=='object'||Array.isArray(x))) throw Error('Expected data.items or an array of objects');\n  const seen=new Set();\n  const rows=page.filter(x=>{if(!x.id)return true;if(seen.has(x.id))return false;seen.add(x.id);return true;});\n  const num=x=>Number.isFinite(x)&&x>=0;\n  const report=()=>{\nconst rules=[['price',/价格|多少钱|预算|price|how much/i],['delivery',/物流|发货|到货|shipping|delivery/i],['support',/退款|售后|退货|refund|broken/i],['other',/./]];\nreturn rules.map(([category,pattern],i)=>{\n  const matches=rows.filter(r=>typeof r.text==='string' && rules.findIndex(pair=>pair[1].test(r.text))===i);\n  return {category,count:matches.length,ids:matches.slice(0,5).map(r=>r.id).filter(Boolean)};\n});\n  };\n  return {received:page.length,unique:rows.length,results:rows.length?report():[]};\n}\nreturn $input.all().map(item=>({json:analyze(item.json)}));"
+      },
+      "typeVersion": 2,
+      "id": "78ce617e-9c25-5bec-9994-9376b4be5893",
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample": {
+      "main": [
+        [
+          {
+            "node": "Analyze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

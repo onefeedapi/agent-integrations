@@ -1,0 +1,111 @@
+kind: app
+version: 0.3.0
+dependencies: []
+app:
+  name: 抖音热榜选题
+  description: 保留前五个话题、热度和核实问题，不从单次快照推断涨幅。
+  mode: workflow
+  icon: 📊
+  icon_background: '#D9FDF1'
+  use_icon_as_answer_icon: false
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 80
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: start
+        title: Input
+        desc: ''
+        selected: false
+        variables:
+        - label: OneFeedAPI JSON (optional)
+          variable: payload
+          type: paragraph
+          required: false
+          max_length: 65535
+    - id: '2'
+      type: custom
+      position:
+        x: 400
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: code
+        title: Analyze
+        desc: ''
+        selected: false
+        code_language: javascript
+        code: "function analyze(input) {\n  if(input?.code && input.code!=='ok') throw\
+          \ Error('API error. Check the original response.');\n  const page=Array.isArray(input)?input:input?.data?.items;\n\
+          \  if(!Array.isArray(page)||page.some(x=>!x||typeof x!=='object'||Array.isArray(x)))\
+          \ throw Error('Expected data.items or an array of objects');\n  const seen=new\
+          \ Set();\n  const rows=page.filter(x=>{if(!x.id)return true;if(seen.has(x.id))return\
+          \ false;seen.add(x.id);return true;});\n  const num=x=>Number.isFinite(x)&&x>=0;\n\
+          \  const report=()=>{\nreturn rows.filter(r=>r.name).sort((a,b)=>(a.rank??999999)-(b.rank??999999)).slice(0,5)\n\
+          \ .map(r=>({topic:r.name,rank:r.rank,heat:r.heat,question:'哪些公开来源可以核实「'+r.name+'」的背景和时间？'}));\n\
+          \  };\n  return {received:page.length,unique:rows.length,results:rows.length?report():[]};\n\
+          }\nfunction main({payload}) {\n const demo=!payload?.trim();\n const data=demo?{\"\
+          code\": \"ok\", \"data\": {\"items\": [{\"rank\": 2, \"name\": \"春日出游\"\
+          , \"heat\": 123}, {\"rank\": 1, \"name\": \"城市骑行\", \"heat\": 200}]}}:JSON.parse(payload);\n\
+          \ return {report:JSON.stringify({demo,...analyze(data)},null,2)};\n}"
+        variables:
+        - variable: payload
+          value_selector:
+          - '1'
+          - payload
+        outputs:
+          report:
+            type: string
+            children: null
+    - id: '3'
+      type: custom
+      position:
+        x: 720
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: end
+        title: Output
+        desc: ''
+        selected: false
+        outputs:
+        - variable: report
+          value_selector:
+          - '2'
+          - report
+    edges:
+    - id: 1-to-2
+      type: custom
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+    - id: 2-to-3
+      type: custom
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

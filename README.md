@@ -80,3 +80,9 @@ Start with the read-only OpenClaw preview or use the [DeepSeek Harness connector
 Use Python 3.12 with httpx, PyYAML and openapi-spec-validator. Run `python test_offline.py`. These tests mock network access. They do not check live billing or marketplace approval.
 
 Contact support@onefeedapi.com
+
+**[选择竞品监测入口](https://onefeedapi.com/zh/workflows/workbuddy-competitor-monitoring/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=field_note)**
+
+要比较两个品牌，先固定平台、关键词和观察期。若一方没有返回数据，保留空缺，别把它画成零声量。
+
+Keep a missing observation distinct from zero mentions.

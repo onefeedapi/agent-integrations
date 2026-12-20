@@ -1,6 +1,6 @@
 # OneFeedAPI for Postman
 
-[Download the two saved responses](https://raw.githubusercontent.com/onefeedapi/agent-integrations/main/docs/comment-audit/comments.postman_collection.json) · [Compare the counts](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
+[Download the two saved responses](https://raw.githubusercontent.com/onefeedapi/agent-integrations/main/docs/comment-audit/comments.postman_collection.json) · [Export saved pages to CSV](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
 
 Open Example 1 and Example 2 under their respective requests without clicking Send. Compare the first cursor with the second request and look for IDs 101 and 102. Both occur twice. The lab uses fictional data and is separate from the live collection below.
 

@@ -1,6 +1,6 @@
 # OneFeedAPI · Dify & n8n
 
-[跨页去重工作流](../docs/comment-audit/audit-n8n.json) · [交互示例](https://onefeedapi.github.io/agent-integrations/comment-audit/)
+[小红书评论去重与 CSV 导出工作流](../docs/comment-audit/audit-n8n.json) · [交互示例](https://onefeedapi.github.io/agent-integrations/comment-audit/)
 
 向 Analyze 节点一次传入同一篇笔记的两页数据，每页一个 item。样例共 8 行，101、102 各出现两次。先检查 conflicts 和 unkeyed，再用 rows 做分类统计。
 

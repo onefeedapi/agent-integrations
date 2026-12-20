@@ -1,8 +1,8 @@
 # OneFeedAPI · 社媒研究智能体工具
 
-[小红书评论翻页实验](https://onefeedapi.github.io/agent-integrations/comment-audit/) · [Try the interactive example](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
+[小红书评论批量导出到 Excel](https://onefeedapi.github.io/agent-integrations/comment-audit/) · [Export RedNote comments to CSV](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
 
-两页评论里，发货咨询看起来最多。按编号去重后，应该先回答哪一类问题？用同一份虚构数据在浏览器、Postman 和 n8n 中复核。
+用 Python 从笔记链接分页读取一级评论，或将已保存的 JSON 导入 n8n。下载示例 CSV，核对重复编号对统计结果的影响。
 
 [社媒接口查找器 · API Finder](https://onefeedapi.github.io/agent-integrations/) · [Postman 253 项 GET 请求](postman/) · [Open WebUI 工具](openwebui/) · [Streamlit 分析看板](streamlit/)
 

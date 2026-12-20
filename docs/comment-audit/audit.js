@@ -18,3 +18,12 @@ function audit(pages) {
   }
   return {received,unique:rows.length,duplicates,conflicts,unkeyed,rows};
 }
+
+function asCsv(rows) {
+  function cell(value) {
+    let text = String(value);
+    if (/^\s*[=+@\-＝＋＠－]/u.test(text)) text = "'" + text;
+    return '"' + text.replaceAll('"','""') + '"';
+  }
+  return '\uFEFFid,text\r\n' + rows.map(row => cell(row.id)+','+cell(row.text)+'\r\n').join('');
+}

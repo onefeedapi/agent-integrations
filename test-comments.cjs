@@ -16,3 +16,8 @@ assert.deepEqual(b.conflicts,['1']);assert.deepEqual(b.unkeyed,[4]);assert.equal
 assert.equal(run([page([])]).unique,0);
 for(const p of [{code:'error'},page([{id:123,text:'x'}]),page([{id:'x'}])])assert.throws(()=>run([p]));
 console.log('Workflow, saved examples, conflicting IDs, missing IDs, duplicates, empty page and malformed data passed');
+const download=pages=>Buffer.from(Function('$input',js('Analyze'))({all:()=>pages.map(json=>({json}))})[0].binary.data.data,'base64');
+assert.deepEqual(download(sample),fs.readFileSync(base+'comments.csv'));
+assert.equal(download([page([{id:'0001',text:' =A1,"x"\nend'}])]).toString(),'\uFEFFid,text\r\n"0001","\' =A1,""x""\nend"\r\n');
+assert.equal(download([page([])]).toString(),'\uFEFFid,text\r\n');
+console.log('CSV bytes, quotes, multiline cells, formula escaping and empty export passed');

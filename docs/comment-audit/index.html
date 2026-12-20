@@ -1,20 +1,58 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小红书评论翻页去重实操 · Xiaohongshu comment pagination | OneFeedAPI</title>
-<meta name="description" content="两页评论共 8 行，只有 6 个不同编号。切换去重前后，核对发货咨询占比。附可导入的 n8n 工作流、Postman 响应样例和 JSON。">
+<title>小红书评论怎么批量导出到 Excel？Python、n8n 与 API 分页教程 | OneFeedAPI</title>
+<meta name="description" content="用 Python 从小红书笔记链接分页导出一级评论，或用 n8n 合并已保存的 API 响应。下载 CSV 样例，了解 Excel 导入、游标翻页、评论去重和预算设置。">
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:900px;padding:28px 5% 64px;background:#f6f6ef;color:#142e2c;font:16px/1.7 system-ui,sans-serif}nav,header,li{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:#00634f;text-underline-offset:4px}nav a{font-weight:800;text-decoration:none}h1{font-size:clamp(27px,5vw,44px);line-height:1.25;letter-spacing:-.03em;margin:32px 0 12px}h2{font-size:21px;margin-top:32px}button{font:inherit;font-weight:600;border:1px solid #89aaa0;border-radius:8px;padding:6px 14px;color:inherit;background:white;cursor:pointer}button[aria-pressed=true]{background:#005e4e;color:white}.panel{background:#fff;border:1px solid #d1ddd6;border-radius:16px;padding:20px;margin:24px 0}strong{font-size:26px;color:#00634f}ul{padding:0;margin:8px 0}li{border-top:1px solid #e6ece8;padding:7px 0;justify-content:start;font-size:15px}code{color:#276357;overflow-wrap:anywhere}.repeat{color:#984811;background:#fff3dd}.off{text-decoration:line-through}small{color:#49675d}#rows{display:grid;grid-template-columns:1fr 1fr;gap:18px}header{flex-wrap:wrap}.track{height:9px;background:#edf1ed;border-radius:8px;overflow:hidden;margin:12px 0}#bar{height:100%;background:#118567}footer{padding-top:22px;border-top:1px solid #cbd9ce;margin-top:28px} @media(max-width:690px){#rows{grid-template-columns:1fr;gap:0}.panel{padding:14px}body{padding:20px 4%}li{font-size:14px}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#102e2a;color:#e2fff3;border-radius:10px;font-size:14px} .steps li{display:list-item;padding:8px 0}.links{display:flex;flex-wrap:wrap;gap:10px}.links a{background:white;border:1px solid #b6cec4;padding:8px 12px;border-radius:8px;text-decoration:none}.links a:first-child{background:#005e4e;color:white}h2{line-height:1.4}h1{font-size:clamp(26px,4vw,38px)}button{min-height:44px}footer{overflow-wrap:anywhere}
 </style>
 <nav><a href="../">◉ OneFeedAPI</a><button id="lang">English</button></nav>
-<h1></h1><p id="intro"></p>
+<h1>小红书评论怎么批量导出到 Excel？</h1>
+<article lang="zh-CN">
+<p>手头只有一篇公开笔记的链接？用 <a href="#py">Python 脚本</a>逐页读取一级评论，保存为 CSV。已有几页接口返回的 JSON？用 <a href="#flow">n8n 工作流</a>直接合并去重，无需重新查询。两种方式都能用 Excel 打开结果。</p>
+<div class="links"><a download href="comments.csv">下载示例 CSV</a><a download href="audit-n8n.json">下载 n8n 工作流</a><a href="#pages">API 翻页方法</a></div>
+<p><small>本例限单篇笔记的一级评论，不含楼中楼回复。接口返回的范围可能与客户端显示的评论总数不同。请仅处理有权使用的数据。</small></p>
+<h2 id="py">用 Python 从笔记链接导出评论</h2>
+<p>先在终端运行以下命令。第一条 Python 命令使用脚本自带的样例，生成 <code>offline/rows.csv</code>。第二条只计算预算，不访问笔记。两步都不需要密钥。</p>
+<pre>git clone https://github.com/onefeedapi/xiaohongshu-comment-export.git
+cd xiaohongshu-comment-export
+python3 export.py --demo --out offline
+python3 export.py --dry-run --id NOTE_ID --max-pages 2 --max-price 0.02 --max-budget 0.04</pre>
+<p>准备实时导出时，先运行 <code>python3 -m pip install onefeedapi</code>，在本机环境变量 <code>ONEFEED_API_KEY</code> 中配置密钥。把 <code>--id NOTE_ID</code> 换成真实编号或 <code>--url "完整笔记链接"</code>，指定未使用过的输出目录，例如 <code>--out export01</code>。</p>
+<p>示例最多取两页，每页限价 $0.02，总预算 $0.04。限价由你设置，实际单价请查<a href="https://onefeedapi.com/zh/apis/xiaohongshu/notes/comments/list/">评论接口价目</a>。确认费用后才把 <code>--dry-run</code> 改成 <code>--live</code>。每次翻页都是新请求，空页和部分异常也可能计费。</p>
+<h2 id="flow">用 n8n 将多页 JSON 合并为 CSV</h2>
+<ol class="steps"><li>下载上方工作流，在 n8n 选择 Import from File。手动执行后，打开 Analyze 节点的 Binary 标签，下载 <code>comments.csv</code>。样例使用虚构数据，不会请求接口。</li>
+<li>处理自己的数据时，用上一步的输出替换 Sample 节点。每页作为一个条目，同一次执行把所有页传给 Analyze。每页需要 <code>code</code> 为 <code>ok</code>，并在 <code>data.items</code> 中提供字符串类型的 <code>id</code> 和非空 <code>text</code>。<a download href="pages.json">查看两页 JSON</a>。</li>
+<li>在 Excel 里选择「数据 → 自文本/CSV」，用 UTF-8 导入，将 id 列设为文本，避免长编号末尾变成零。工作流的 CSV 只包含编号和正文，分享前请检查正文中是否有个人信息。</li></ol>
+<h2 id="pages">小红书评论 API 怎么翻页？</h2>
+<p>首次请求使用 <code>GET /v1/xiaohongshu/notes/comments/list</code>，传笔记 <code>id</code> 或 <code>url</code>，不传游标。仅在 <code>page.has_more</code> 为真时，将 <code>page.next_cursor</code> 原样作为下一页的 <code>cursor</code>。保持排序一致，游标为空或重复就停止。可以用<a href="comments.postman_collection.json" download>两页 Postman 样例</a>查看请求与响应。</p>
+<h2>为什么两页共 8 行，导出后只剩 6 条？</h2>
+</article>
+<article lang="en" hidden>
+<p>Starting with a public note URL? Use <a href="#python">Python</a> to fetch top-level comments page by page. Already saved the API responses? Use <a href="#n8n">n8n</a> to combine them without fetching them again. Both routes produce CSV files that Excel can read.</p>
+<div class="links"><a download href="comments.csv">Sample CSV</a><a download href="audit-n8n.json">Download n8n workflow</a><a href="#api">API pagination</a></div>
+<p><small>Use one authorized note per export. Thread replies are excluded, so the exported count can differ from the total in the app.</small></p>
+<h2 id="python">Export from a note URL with Python</h2>
+<pre>git clone https://github.com/onefeedapi/xiaohongshu-comment-export.git
+cd xiaohongshu-comment-export
+python3 export.py --demo --out offline
+python3 export.py --dry-run --id NOTE_ID --max-pages 2 --max-price 0.02 --max-budget 0.04</pre>
+<p>The first Python command creates <code>offline/rows.csv</code> from a bundled fixture. The second checks your spending limits. Neither needs a key. For live use, run <code>python3 -m pip install onefeedapi</code>, set <code>ONEFEED_API_KEY</code> locally, then supply a note ID or replace <code>--id NOTE_ID</code> with <code>--url "FULL_NOTE_URL"</code>. Add a fresh output directory such as <code>--out export01</code>.</p>
+<p>The example caps each request at $0.02 and both pages together at $0.04. Check <a href="https://onefeedapi.com/apis/xiaohongshu/notes/comments/list/">current rates</a> before replacing <code>--dry-run</code> with <code>--live</code>. Each page is a separate request. Empty results and some errors may incur charges.</p>
+<h2 id="n8n">Merge saved JSON pages with n8n</h2>
+<ol class="steps"><li>Choose Import from File, select the workflow and run it manually. Open Analyze → Binary to download comments.csv. The fictional example makes no API calls.</li><li>Replace Sample with one item per page, all in the same execution. Each page needs <code>code</code> set to <code>ok</code> and a <code>data.items</code> array with string IDs and nonempty text. <a href="pages.json" download>Inspect the two example pages</a>.</li><li>In Excel choose Data → From Text/CSV, select UTF-8 and import id as text to preserve long IDs. Review the text for personal details before sharing.</li></ol>
+<h2 id="api">How does API pagination work?</h2>
+<p>Call <code>GET /v1/xiaohongshu/notes/comments/list</code> with a note ID or URL and no cursor. When <code>page.has_more</code> is true, pass <code>page.next_cursor</code> unchanged as the next <code>cursor</code>. Keep the same sort order. Stop on a missing or repeated cursor. <a href="comments.postman_collection.json" download>Inspect both requests in Postman</a>.</p>
+<h2>Why do eight rows yield six comments?</h2>
+</article><p id="intro"></p>
 <div class="panel"><header><div><button id="raw"></button> <button id="clean"></button></div><strong aria-live="polite"></strong></header>
 <div class="track"><div id="bar"></div></div><small id="caption"></small><div id="rows"></div></div>
 <article lang="zh-CN">
 <h2>下条笔记先讲发货，还是先拍背包内部？</h2>
 <p>假设你正为一款通勤背包整理选题。直接合并两页，发货问题占 4/8，产品细节占 3/8。核对编号后，发货只剩 2/6，肩带、电脑隔层和水壶袋合计 3/6。若按问题条数排拍摄顺序，优先级就反过来了。</p>
 <p>这是虚构的小样本，用来检查统计口径。两条不同编号的评论即使文字相同也分别保留。评论数不能推算独立购买人数。</p>
-<h2>怎样复核自己的两页数据</h2>
+<h2>去重结果怎么复核？</h2>
 <ol><li>固定同一篇笔记和排序方式。第二页的 <code>cursor</code> 使用第一页的 <code>page.next_cursor</code>。游标为空或重复时停止，避免重复请求。</li>
-<li>先按评论 <code>id</code> 去重，再分组。工作流保留首次出现的文字，同编号出现不同文字时记入 <code>conflicts</code>。缺编号的行单列在 <code>unkeyed</code>，不计入分母。</li>
+<li>先按评论 <code>id</code> 去重，再分组。n8n 保留首次出现的文字，同编号出现不同文字时记入 <code>conflicts</code>。缺编号的行单列在 <code>unkeyed</code>，不计入分母。</li>
 <li>样例中手工标记 101 和 102 为发货咨询。工作流只核对编号。换成自己的数据后，需要重新标注问题类别。翻页去重无法补回未采到的评论。</li></ol>
 </article>
 <article lang="en" hidden><h2>Which product question should the next video answer?</h2>
@@ -24,7 +62,7 @@
 <script src="audit.js"></script>
 <script>
 const el=s=>document.querySelector(s);
-let en=location.hash==='#en',clean=false;
+let en=['#en','#python','#n8n','#api'].includes(location.hash),clean=false;
 const data=[
   {
     "code": "ok",
@@ -49,7 +87,8 @@ const data=[
       ]
     },
     "page": {
-      "next_cursor": "example-page-2"
+      "next_cursor": "example-page-2",
+      "has_more": true
     }
   },
   {
@@ -75,17 +114,18 @@ const data=[
       ]
     },
     "page": {
-      "next_cursor": null
+      "next_cursor": null,
+      "has_more": false
     }
   }
-]
-;
+];
 const translations=['Can it reach Shanghai by Friday?','When will it ship if I order today?','Is the strap removable?','Will a 14-inch laptop fit?','Is there a bottle pocket?','Can I return it within seven days?'];
 function draw(){
  const t=(zh,english)=>en?english:zh;
+ document.title=en?'How to export Xiaohongshu (RedNote) comments to CSV with Python and n8n | OneFeedAPI':'小红书评论怎么批量导出到 Excel？Python、n8n 与 API 分页教程 | OneFeedAPI';
  document.documentElement.lang=en?'en':'zh-CN';
  document.querySelectorAll('article').forEach(a=>a.hidden=a.lang!==document.documentElement.lang);
- el('#lang').textContent=t('English','中文');el('h1').textContent=t('小红书评论翻页后，8 条怎么变成了 6 条？','Why eight Xiaohongshu rows yield six comments');
+ el('#lang').textContent=t('English','中文');el('h1').textContent=t('小红书评论怎么批量导出到 Excel？','How to export Xiaohongshu (RedNote) comments to CSV');
  el('#intro').textContent=t('切换统计方式，看看第二页重复的两条评论怎样改变发货问题的占比。','Switch counting methods to see how two repeated comments change the share of shipping questions.');
  const a=audit(data),rows=clean?a.rows:data.flatMap(p=>p.data.items),count=rows.filter(r=>['101','102'].includes(r.id)).length;
  el('strong').textContent=count+' / '+rows.length+' · '+(count*100/rows.length).toFixed(1)+'%';
@@ -101,5 +141,5 @@ function draw(){
  el('#doc').href='https://onefeedapi.com/'+t('zh/','')+'apis/xiaohongshu/notes/comments/list/?utm_source=github&utm_medium=demo&utm_campaign=comment_audit';
  el('#doc').textContent=t('查看评论接口参数和计费规则 ↗','Check endpoint parameters and pricing ↗')
 }
-el('#raw').onclick=()=>{clean=false;draw()};el('#clean').onclick=()=>{clean=true;draw()};el('#lang').onclick=()=>{en=!en;draw()};draw()
+el('#raw').onclick=()=>{clean=false;draw()};el('#clean').onclick=()=>{clean=true;draw()};el('#lang').onclick=()=>{en=!en;history.replaceState(null,'',en?'#en':'#zh');draw()};draw()
 </script></html>

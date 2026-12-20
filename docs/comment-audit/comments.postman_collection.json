@@ -39,7 +39,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"101\",\n        \"text\": \"上海周五前能到吗？\"\n      },\n      {\n        \"id\": \"102\",\n        \"text\": \"今天下单何时发货？\"\n      },\n      {\n        \"id\": \"103\",\n        \"text\": \"肩带能拆吗？\"\n      },\n      {\n        \"id\": \"104\",\n        \"text\": \"能放下 14 英寸电脑吗？\"\n      }\n    ]\n  },\n  \"page\": {\n    \"next_cursor\": \"example-page-2\"\n  }\n}"
+          "body": "{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"101\",\n        \"text\": \"上海周五前能到吗？\"\n      },\n      {\n        \"id\": \"102\",\n        \"text\": \"今天下单何时发货？\"\n      },\n      {\n        \"id\": \"103\",\n        \"text\": \"肩带能拆吗？\"\n      },\n      {\n        \"id\": \"104\",\n        \"text\": \"能放下 14 英寸电脑吗？\"\n      }\n    ]\n  },\n  \"page\": {\n    \"next_cursor\": \"example-page-2\",\n    \"has_more\": true\n  }\n}"
         }
       ]
     },
@@ -66,7 +66,7 @@
               "value": "application/json"
             }
           ],
-          "body": "{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"101\",\n        \"text\": \"上海周五前能到吗？\"\n      },\n      {\n        \"id\": \"102\",\n        \"text\": \"今天下单何时发货？\"\n      },\n      {\n        \"id\": \"105\",\n        \"text\": \"有侧面水壶袋吗？\"\n      },\n      {\n        \"id\": \"106\",\n        \"text\": \"支持七天退货吗？\"\n      }\n    ]\n  },\n  \"page\": {\n    \"next_cursor\": null\n  }\n}"
+          "body": "{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"101\",\n        \"text\": \"上海周五前能到吗？\"\n      },\n      {\n        \"id\": \"102\",\n        \"text\": \"今天下单何时发货？\"\n      },\n      {\n        \"id\": \"105\",\n        \"text\": \"有侧面水壶袋吗？\"\n      },\n      {\n        \"id\": \"106\",\n        \"text\": \"支持七天退货吗？\"\n      }\n    ]\n  },\n  \"page\": {\n    \"next_cursor\": null,\n    \"has_more\": false\n  }\n}"
         }
       ]
     }

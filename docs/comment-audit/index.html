@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小红书评论翻页去重实操 · Xiaohongshu comment pagination | OneFeedAPI</title>
+<meta name="description" content="两页评论共 8 行，只有 6 个不同编号。切换去重前后，核对发货咨询占比。附可导入的 n8n 工作流、Postman 响应样例和 JSON。">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:28px 5% 64px;background:#f6f6ef;color:#142e2c;font:16px/1.7 system-ui,sans-serif}nav,header,li{display:flex;justify-content:space-between;align-items:center;gap:10px}a{color:#00634f;text-underline-offset:4px}nav a{font-weight:800;text-decoration:none}h1{font-size:clamp(27px,5vw,44px);line-height:1.25;letter-spacing:-.03em;margin:32px 0 12px}h2{font-size:21px;margin-top:32px}button{font:inherit;font-weight:600;border:1px solid #89aaa0;border-radius:8px;padding:6px 14px;color:inherit;background:white;cursor:pointer}button[aria-pressed=true]{background:#005e4e;color:white}.panel{background:#fff;border:1px solid #d1ddd6;border-radius:16px;padding:20px;margin:24px 0}strong{font-size:26px;color:#00634f}ul{padding:0;margin:8px 0}li{border-top:1px solid #e6ece8;padding:7px 0;justify-content:start;font-size:15px}code{color:#276357;overflow-wrap:anywhere}.repeat{color:#984811;background:#fff3dd}.off{text-decoration:line-through}small{color:#49675d}#rows{display:grid;grid-template-columns:1fr 1fr;gap:18px}header{flex-wrap:wrap}.track{height:9px;background:#edf1ed;border-radius:8px;overflow:hidden;margin:12px 0}#bar{height:100%;background:#118567}footer{padding-top:22px;border-top:1px solid #cbd9ce;margin-top:28px} @media(max-width:690px){#rows{grid-template-columns:1fr;gap:0}.panel{padding:14px}body{padding:20px 4%}li{font-size:14px}}
+</style>
+<nav><a href="../">◉ OneFeedAPI</a><button id="lang">English</button></nav>
+<h1></h1><p id="intro"></p>
+<div class="panel"><header><div><button id="raw"></button> <button id="clean"></button></div><strong aria-live="polite"></strong></header>
+<div class="track"><div id="bar"></div></div><small id="caption"></small><div id="rows"></div></div>
+<article lang="zh-CN">
+<h2>下条笔记先讲发货，还是先拍背包内部？</h2>
+<p>假设你正为一款通勤背包整理选题。直接合并两页，发货问题占 4/8，产品细节占 3/8。核对编号后，发货只剩 2/6，肩带、电脑隔层和水壶袋合计 3/6。若按问题条数排拍摄顺序，优先级就反过来了。</p>
+<p>这是虚构的小样本，用来检查统计口径。两条不同编号的评论即使文字相同也分别保留。评论数不能推算独立购买人数。</p>
+<h2>怎样复核自己的两页数据</h2>
+<ol><li>固定同一篇笔记和排序方式。第二页的 <code>cursor</code> 使用第一页的 <code>page.next_cursor</code>。游标为空或重复时停止，避免重复请求。</li>
+<li>先按评论 <code>id</code> 去重，再分组。工作流保留首次出现的文字，同编号出现不同文字时记入 <code>conflicts</code>。缺编号的行单列在 <code>unkeyed</code>，不计入分母。</li>
+<li>样例中手工标记 101 和 102 为发货咨询。工作流只核对编号。换成自己的数据后，需要重新标注问题类别。翻页去重无法补回未采到的评论。</li></ol>
+</article>
+<article lang="en" hidden><h2>Which product question should the next video answer?</h2>
+<p>In this fictional backpack launch, four out of eight rows concern shipping. Three ask about the strap, laptop compartment and bottle pocket. After removing the overlap, product questions lead 3 to 2. This small example tests the counting rule. Comment counts cannot tell you how many people intend to buy.</p>
+<h2>Check your own export</h2><ol><li>Keep the note and sort order fixed. Pass <code>page.next_cursor</code> as the next <code>cursor</code>. Stop on a missing or repeated cursor.</li><li>Keep the first text for each comment ID. Inspect <code>conflicts</code> for edits and <code>unkeyed</code> for rows excluded from the denominator. Identical text with different IDs counts separately.</li><li>Shipping labels for 101 and 102 were assigned by hand. The workflow audits IDs only. Label your own topics separately. Removing overlaps cannot recover missed comments.</li></ol></article>
+<footer><b id="try"></b><p><a download href="audit-n8n.json">n8n JSON</a> · <a download href="comments.postman_collection.json">Postman Collection</a> · <a download href="pages.json">JSON</a></p><p id="steps"></p><a id="doc"></a></footer>
+<script src="audit.js"></script>
+<script>
+const el=s=>document.querySelector(s);
+let en=location.hash==='#en',clean=false;
+const data=[
+  {
+    "code": "ok",
+    "data": {
+      "items": [
+        {
+          "id": "101",
+          "text": "上海周五前能到吗？"
+        },
+        {
+          "id": "102",
+          "text": "今天下单何时发货？"
+        },
+        {
+          "id": "103",
+          "text": "肩带能拆吗？"
+        },
+        {
+          "id": "104",
+          "text": "能放下 14 英寸电脑吗？"
+        }
+      ]
+    },
+    "page": {
+      "next_cursor": "example-page-2"
+    }
+  },
+  {
+    "code": "ok",
+    "data": {
+      "items": [
+        {
+          "id": "101",
+          "text": "上海周五前能到吗？"
+        },
+        {
+          "id": "102",
+          "text": "今天下单何时发货？"
+        },
+        {
+          "id": "105",
+          "text": "有侧面水壶袋吗？"
+        },
+        {
+          "id": "106",
+          "text": "支持七天退货吗？"
+        }
+      ]
+    },
+    "page": {
+      "next_cursor": null
+    }
+  }
+]
+;
+const translations=['Can it reach Shanghai by Friday?','When will it ship if I order today?','Is the strap removable?','Will a 14-inch laptop fit?','Is there a bottle pocket?','Can I return it within seven days?'];
+function draw(){
+ const t=(zh,english)=>en?english:zh;
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.querySelectorAll('article').forEach(a=>a.hidden=a.lang!==document.documentElement.lang);
+ el('#lang').textContent=t('English','中文');el('h1').textContent=t('小红书评论翻页后，8 条怎么变成了 6 条？','Why eight Xiaohongshu rows yield six comments');
+ el('#intro').textContent=t('切换统计方式，看看第二页重复的两条评论怎样改变发货问题的占比。','Switch counting methods to see how two repeated comments change the share of shipping questions.');
+ const a=audit(data),rows=clean?a.rows:data.flatMap(p=>p.data.items),count=rows.filter(r=>['101','102'].includes(r.id)).length;
+ el('strong').textContent=count+' / '+rows.length+' · '+(count*100/rows.length).toFixed(1)+'%';
+ el('#bar').style.width=count*100/rows.length+'%';
+ el('#raw').textContent=t('直接合并','All rows');el('#clean').textContent=t('按编号去重','Unique IDs');
+ for(const k of ['raw','clean'])el('#'+k).setAttribute('aria-pressed',String(clean===(k==='clean')));
+ el('#caption').textContent=t('发货问题占比 · 浅橙色标记重复行 · 虚构样例','Shipping share · Repeated rows in amber · Fictional data');
+ el('#rows').replaceChildren();
+ data.forEach((p,i)=>{const list=document.createElement('ul');const box=document.createElement('div');box.textContent=t('第 '+(i+1)+' 页','Page '+(i+1));box.append(list);
+ for(const r of p.data.items){const li=document.createElement('li');const num=document.createElement('code');num.textContent=r.id;li.append(num,t(r.text,translations[Number(r.id)-101]));if(i&&a.duplicates.includes(r.id))li.className=clean?'repeat off':'repeat';list.append(li)}el('#rows').append(box)});
+ el('#try').textContent=t('下载样例，无需密钥','Try it without a key');
+ el('#steps').textContent=t('n8n 导入 JSON 后手动运行，核对 received 8、unique 6。Postman 导入后展开两条请求下的已保存响应，无需点击发送。替换样例前请先脱敏，云端可能保存运行记录。实时查询另行计费。','Import the workflow into n8n and run manually. Expect received 8 and unique 6. In Postman open the saved responses under each request without sending. Redact private data before importing into hosted tools. Live API calls are billed separately.');
+ el('#doc').href='https://onefeedapi.com/'+t('zh/','')+'apis/xiaohongshu/notes/comments/list/?utm_source=github&utm_medium=demo&utm_campaign=comment_audit';
+ el('#doc').textContent=t('查看评论接口参数和计费规则 ↗','Check endpoint parameters and pricing ↗')
+}
+el('#raw').onclick=()=>{clean=false;draw()};el('#clean').onclick=()=>{clean=true;draw()};el('#lang').onclick=()=>{en=!en;draw()};draw()
+</script></html>

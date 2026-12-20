@@ -1,5 +1,9 @@
 # OneFeedAPI · 社媒研究智能体工具
 
+[小红书评论翻页实验](https://onefeedapi.github.io/agent-integrations/comment-audit/) · [Try the interactive example](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
+
+两页评论里，发货咨询看起来最多。按编号去重后，应该先回答哪一类问题？用同一份虚构数据在浏览器、Postman 和 n8n 中复核。
+
 [社媒接口查找器 · API Finder](https://onefeedapi.github.io/agent-integrations/) · [Postman 253 项 GET 请求](postman/) · [Open WebUI 工具](openwebui/) · [Streamlit 分析看板](streamlit/)
 
 查找器和示例分析无需密钥。Postman 实时请求可能计费。静态目录也可用 [Hugging Face Spaces](docs/) 部署。

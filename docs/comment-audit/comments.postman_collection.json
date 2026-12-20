@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "OneFeedAPI | Xiaohongshu pagination lab",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Inspect the two saved responses. IDs 101 and 102 repeat. This lab uses fictional identifiers. Use a current Postman client with skipRequest support."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.execution.skipRequest();"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Page 1",
+      "request": {
+        "method": "GET",
+        "url": "https://onefeedapi.com/v1/xiaohongshu/notes/comments/list?id=EXAMPLE_NOTE&sort=latest",
+        "description": "Fictional saved example. Open the response under the request. No live credentials required."
+      },
+      "response": [
+        {
+          "name": "Example 1",
+          "originalRequest": {
+            "method": "GET",
+            "url": "https://onefeedapi.com/v1/xiaohongshu/notes/comments/list?id=EXAMPLE_NOTE&sort=latest",
+            "description": "Fictional saved example. Open the response under the request. No live credentials required."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"101\",\n        \"text\": \"上海周五前能到吗？\"\n      },\n      {\n        \"id\": \"102\",\n        \"text\": \"今天下单何时发货？\"\n      },\n      {\n        \"id\": \"103\",\n        \"text\": \"肩带能拆吗？\"\n      },\n      {\n        \"id\": \"104\",\n        \"text\": \"能放下 14 英寸电脑吗？\"\n      }\n    ]\n  },\n  \"page\": {\n    \"next_cursor\": \"example-page-2\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Page 2",
+      "request": {
+        "method": "GET",
+        "url": "https://onefeedapi.com/v1/xiaohongshu/notes/comments/list?id=EXAMPLE_NOTE&sort=latest&cursor=example-page-2",
+        "description": "Fictional saved example. Open the response under the request. No live credentials required."
+      },
+      "response": [
+        {
+          "name": "Example 2",
+          "originalRequest": {
+            "method": "GET",
+            "url": "https://onefeedapi.com/v1/xiaohongshu/notes/comments/list?id=EXAMPLE_NOTE&sort=latest&cursor=example-page-2",
+            "description": "Fictional saved example. Open the response under the request. No live credentials required."
+          },
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"code\": \"ok\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"101\",\n        \"text\": \"上海周五前能到吗？\"\n      },\n      {\n        \"id\": \"102\",\n        \"text\": \"今天下单何时发货？\"\n      },\n      {\n        \"id\": \"105\",\n        \"text\": \"有侧面水壶袋吗？\"\n      },\n      {\n        \"id\": \"106\",\n        \"text\": \"支持七天退货吗？\"\n      }\n    ]\n  },\n  \"page\": {\n    \"next_cursor\": null\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

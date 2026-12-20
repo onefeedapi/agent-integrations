@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'), fs=require('node:fs');
+const base='docs/comment-audit/',read=f=>JSON.parse(fs.readFileSync(base+f));
+const data=read('pages.json'), w=read('audit-n8n.json'), pm=read('comments.postman_collection.json');
+assert.deepEqual(pm.item.map(i=>JSON.parse(i.response[0].body)),data);
+assert.deepEqual(pm.event[0].script.exec,['pm.execution.skipRequest();']);
+const js=name=>w.nodes.find(n=>n.name===name).parameters.jsCode;
+const sample=Function(js('Sample'))().map(x=>x.json);
+assert.deepEqual(data,sample);
+assert(js('Analyze').startsWith(fs.readFileSync(base+'audit.js','utf8')));
+const run=pages=>Function('$input',js('Analyze'))({all:()=>pages.map(json=>({json}))})[0].json;
+const a=run(sample);
+assert.equal(a.received,8);assert.equal(a.unique,6);assert.deepEqual(a.duplicates,['101','102']);
+const page=items=>({code:'ok',data:{items}});
+const b=run([page([{id:'1',text:'a'},{id:'1',text:'b'},{id:'2',text:'a'},{text:'c'}])]);
+assert.deepEqual(b.conflicts,['1']);assert.deepEqual(b.unkeyed,[4]);assert.equal(b.unique,2);
+assert.equal(run([page([])]).unique,0);
+for(const p of [{code:'error'},page([{id:123,text:'x'}]),page([{id:'x'}])])assert.throws(()=>run([p]));
+console.log('Workflow, saved examples, conflicting IDs, missing IDs, duplicates, empty page and malformed data passed');

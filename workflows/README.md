@@ -1,5 +1,9 @@
 # OneFeedAPI · Dify & n8n
 
+[跨页去重工作流](../docs/comment-audit/audit-n8n.json) · [交互示例](https://onefeedapi.github.io/agent-integrations/comment-audit/)
+
+向 Analyze 节点一次传入同一篇笔记的两页数据，每页一个 item。样例共 8 行，101、102 各出现两次。先检查 conflicts 和 unkeyed，再用 rows 做分类统计。
+
 Five offline workflows for analyzing one saved API page. No external calls, model, credentials or automatic pagination. Samples are fictional.
 
 模板只处理已有数据。首次运行使用虚构示例，不代表真实榜单。实时拉取请另行核实价格并授权，严禁粘贴密钥。

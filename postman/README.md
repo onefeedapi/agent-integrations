@@ -1,5 +1,9 @@
 # OneFeedAPI for Postman
 
+[Download the two saved responses](https://raw.githubusercontent.com/onefeedapi/agent-integrations/main/docs/comment-audit/comments.postman_collection.json) · [Compare the counts](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
+
+Open Example 1 and Example 2 under their respective requests without clicking Send. Compare the first cursor with the second request and look for IDs 101 and 102. Both occur twice. The lab uses fictional data and is separate from the live collection below.
+
 [Download the collection](https://raw.githubusercontent.com/onefeedapi/agent-integrations/main/postman/OneFeedAPI.postman_collection.json) · [Pricing](https://onefeedapi.com/pricing/?utm_source=postman&utm_medium=guide)
 
 导入私人工作区即可浏览 21 个平台的 253 项 GET 接口。默认跳过请求。可选参数默认关闭，按文档选择必填组合。空结果和部分失败可能收费。请勿批量运行或在共享环境保存密钥。

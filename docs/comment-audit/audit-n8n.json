@@ -1,0 +1,85 @@
+{
+  "name": "Audit overlapping Xiaohongshu comment pages by comment ID",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "parameters": {},
+      "typeVersion": 1,
+      "id": "33b0647e-5d17-57b0-8e53-3bebf0164ae0",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sample",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "// Fictional pages from one note. Replace with saved, redacted results.\nreturn [\n  {\n    \"code\": \"ok\",\n    \"data\": {\n      \"items\": [\n        {\n          \"id\": \"101\",\n          \"text\": \"上海周五前能到吗？\"\n        },\n        {\n          \"id\": \"102\",\n          \"text\": \"今天下单何时发货？\"\n        },\n        {\n          \"id\": \"103\",\n          \"text\": \"肩带能拆吗？\"\n        },\n        {\n          \"id\": \"104\",\n          \"text\": \"能放下 14 英寸电脑吗？\"\n        }\n      ]\n    },\n    \"page\": {\n      \"next_cursor\": \"example-page-2\"\n    }\n  },\n  {\n    \"code\": \"ok\",\n    \"data\": {\n      \"items\": [\n        {\n          \"id\": \"101\",\n          \"text\": \"上海周五前能到吗？\"\n        },\n        {\n          \"id\": \"102\",\n          \"text\": \"今天下单何时发货？\"\n        },\n        {\n          \"id\": \"105\",\n          \"text\": \"有侧面水壶袋吗？\"\n        },\n        {\n          \"id\": \"106\",\n          \"text\": \"支持七天退货吗？\"\n        }\n      ]\n    },\n    \"page\": {\n      \"next_cursor\": null\n    }\n  }\n].map(json=>({json}));"
+      },
+      "typeVersion": 2,
+      "id": "f160cae6-c80e-563a-8193-a64b1acf6c6e",
+      "position": [
+        270,
+        0
+      ]
+    },
+    {
+      "name": "Analyze",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "function audit(pages) {\n  if (!Array.isArray(pages) || !pages.length) throw Error('Expected a nonempty array of pages');\n  const seen=new Map(), duplicates=[], conflicts=[], unkeyed=[], rows=[];\n  let received=0;\n  for (const [i,p] of pages.entries()) {\n    if (p?.code!=='ok' || !Array.isArray(p.data?.items)) throw Error('Check page '+(i+1));\n    for (const item of p.data.items) {\n      received++;\n      if (typeof item?.text!=='string' || !item.text.trim()) throw Error('Missing text on page '+(i+1));\n      const id=item.id;\n      if(id==null || id===''){unkeyed.push(received);continue}\n      if(typeof id!=='string'||!id.trim()) throw Error('Use string IDs to preserve precision');\n      if(seen.has(id)){\n        duplicates.push(id);\n        if(seen.get(id)!==item.text) conflicts.push(id);\n      } else {seen.set(id,item.text);rows.push(item)}\n    }\n  }\n  return {received,unique:rows.length,duplicates,conflicts,unkeyed,rows};\n}\n\nreturn [{json:audit($input.all().map(item=>item.json))}];"
+      },
+      "typeVersion": 2,
+      "id": "78ce617e-9c25-5bec-9994-9376b4be5893",
+      "position": [
+        540,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Check before counting\nRun once with the fictional rows. Expect 8 records, 6 unique IDs and repeats 101 and 102. Replace Sample with one item per saved page from the same note. Review conflicts and unkeyed rows before reporting.",
+        "width": 520,
+        "height": 180
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "name": "Reading the audit",
+      "position": [
+        0,
+        -220
+      ],
+      "id": "0a7b0be8-c11c-44f8-a195-42c1c23a85af"
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample": {
+      "main": [
+        [
+          {
+            "node": "Analyze",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

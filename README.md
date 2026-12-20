@@ -1,4 +1,19 @@
-# OneFeedAPI · 社媒研究智能体工具
+# WorkBuddy 小红书评论分析与社媒工作流 · Analyze RedNote comments with WorkBuddy, Dify and n8n
+
+[中文教程](README.zh-CN.md) · [English guide](README.en.md)
+
+[免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_en)
+
+要判断买家在问什么，先选一篇笔记，按评论编号合并已有分页，再统计问题。在随附的背包案例中，两页共 8 行，去掉重复编号 101 和 102 后只剩 6 条，发货咨询从 4 行降为 2 条。
+
+For a product FAQ, start with one note and combine the saved pages before labeling questions. In the backpack example, removing IDs 101 and 102 on their second appearance cuts eight rows to six and four shipping questions to two.
+
+| 中文接口文档 | API reference |
+|---|---|
+| [小红书笔记评论](https://onefeedapi.com/zh/apis/xiaohongshu/notes/comments/list/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_zh) | [Xiaohongshu note comments](https://onefeedapi.com/apis/xiaohongshu/notes/comments/list/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_en) |
+| [小红书笔记搜索](https://onefeedapi.com/zh/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_zh) | [Xiaohongshu note search](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_en) |
+| [抖音热榜](https://onefeedapi.com/zh/apis/douyin/trends/list/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_zh) | [Douyin hot search board](https://onefeedapi.com/apis/douyin/trends/list/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_en) |
+| [微信公众号文章列表](https://onefeedapi.com/zh/apis/wechat_mp/accounts/articles/list/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_zh) | [WeChat Official Account articles](https://onefeedapi.com/apis/wechat_mp/accounts/articles/list/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=reference_en) |
 
 [小红书评论批量导出到 Excel](https://onefeedapi.github.io/agent-integrations/comment-audit/) · [Export RedNote comments to CSV](https://onefeedapi.github.io/agent-integrations/comment-audit/#en)
 

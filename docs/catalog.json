@@ -6,10 +6,7 @@
     "title": "Bilibili user videos (backup)",
     "path": "/v1/bilibili/backup/users/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/backup/users/videos/list/"
   },
@@ -21,10 +18,7 @@
     "path": "/v1/bilibili/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/comments/replies/list/"
   },
@@ -35,9 +29,7 @@
     "title": "Bilibili hot searches",
     "path": "/v1/bilibili/trends/list",
     "params": [
-      "board",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/trends/list/"
   },
@@ -48,11 +40,21 @@
     "title": "Bilibili user profile",
     "path": "/v1/bilibili/users/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/users/get/"
+  },
+  {
+    "id": "bilibili.users.search",
+    "platform": "bilibili",
+    "name": "B站 UP 主搜索",
+    "title": "Bilibili creator search",
+    "path": "/v1/bilibili/users/search",
+    "params": [
+      "query",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/bilibili/users/search/"
   },
   {
     "id": "bilibili.users.videos.list",
@@ -61,10 +63,7 @@
     "title": "Bilibili user videos",
     "path": "/v1/bilibili/users/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/users/videos/list/"
   },
@@ -76,12 +75,21 @@
     "path": "/v1/bilibili/videos/comments/list",
     "params": [
       "id",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/comments/list/"
+  },
+  {
+    "id": "bilibili.videos.danmaku.list",
+    "platform": "bilibili",
+    "name": "B站视频弹幕",
+    "title": "Bilibili timed comments",
+    "path": "/v1/bilibili/videos/danmaku/list",
+    "params": [
+      "id",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/danmaku/list/"
   },
   {
     "id": "bilibili.videos.get",
@@ -91,9 +99,7 @@
     "path": "/v1/bilibili/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/get/"
   },
@@ -105,9 +111,7 @@
     "path": "/v1/bilibili/videos/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/media/get/"
   },
@@ -119,10 +123,7 @@
     "path": "/v1/bilibili/videos/search",
     "params": [
       "query",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/search/"
   },
@@ -136,9 +137,7 @@
       "id",
       "url",
       "speakers",
-      "job",
-      "view",
-      "fields"
+      "job"
     ],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/transcript/get/"
   },
@@ -148,11 +147,7 @@
     "name": "B站综合热门",
     "title": "Bilibili popular videos",
     "path": "/v1/bilibili/videos/trending",
-    "params": [
-      "cursor",
-      "view",
-      "fields"
-    ],
+    "params": [],
     "doc": "https://onefeedapi.com/zh/apis/bilibili/videos/trending/"
   },
   {
@@ -163,10 +158,7 @@
     "path": "/v1/douyin/backup/users/videos/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/backup/users/videos/list/"
   },
@@ -179,10 +171,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/backup/videos/search/"
   },
@@ -194,12 +183,21 @@
     "path": "/v1/douyin/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/comments/replies/list/"
+  },
+  {
+    "id": "douyin.hashtags.search",
+    "platform": "douyin",
+    "name": "抖音话题搜索",
+    "title": "Douyin hashtag search",
+    "path": "/v1/douyin/hashtags/search",
+    "params": [
+      "query",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/douyin/hashtags/search/"
   },
   {
     "id": "douyin.hashtags.videos.list",
@@ -209,10 +207,7 @@
     "path": "/v1/douyin/hashtags/videos/list",
     "params": [
       "id",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/hashtags/videos/list/"
   },
@@ -225,9 +220,7 @@
     "params": [
       "brand",
       "since",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/brands/history/"
   },
@@ -240,9 +233,7 @@
     "params": [
       "brand",
       "since",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/brands/metrics/"
   },
@@ -253,9 +244,7 @@
     "title": "Douyin trend-index creator follower profile",
     "path": "/v1/douyin/index/creators/audience/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/creators/audience/get/"
   },
@@ -266,9 +255,7 @@
     "title": "Douyin trend-index creator core metrics",
     "path": "/v1/douyin/index/creators/metrics",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/creators/metrics/"
   },
@@ -281,9 +268,7 @@
     "params": [
       "id",
       "since",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/creators/videos/list/"
   },
@@ -296,9 +281,7 @@
     "params": [
       "keyword",
       "since",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/keywords/audience/get/"
   },
@@ -312,8 +295,6 @@
       "keyword",
       "since",
       "until",
-      "view",
-      "fields",
       "keywords"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/keywords/history/"
@@ -326,11 +307,20 @@
     "path": "/v1/douyin/index/keywords/related",
     "params": [
       "keyword",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/keywords/related/"
+  },
+  {
+    "id": "douyin.index.trends.get",
+    "platform": "douyin",
+    "name": "抖音巨量算数热点详情分析",
+    "title": "Douyin hot topic analytics",
+    "path": "/v1/douyin/index/trends/get",
+    "params": [
+      "topic"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/douyin/index/trends/get/"
   },
   {
     "id": "douyin.index.trends.list",
@@ -339,9 +329,7 @@
     "title": "Douyin trend-index live hot topics",
     "path": "/v1/douyin/index/trends/list",
     "params": [
-      "board",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/trends/list/"
   },
@@ -352,9 +340,7 @@
     "title": "Douyin trend-index keyword hot videos",
     "path": "/v1/douyin/index/videos/search",
     "params": [
-      "query",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/index/videos/search/"
   },
@@ -365,11 +351,21 @@
     "title": "Douyin search suggestions",
     "path": "/v1/douyin/keywords/related",
     "params": [
-      "keyword",
-      "view",
-      "fields"
+      "keyword"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/keywords/related/"
+  },
+  {
+    "id": "douyin.lives.search",
+    "platform": "douyin",
+    "name": "抖音直播间搜索",
+    "title": "Douyin live room search",
+    "path": "/v1/douyin/lives/search",
+    "params": [
+      "query",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/douyin/lives/search/"
   },
   {
     "id": "douyin.music.get",
@@ -378,11 +374,21 @@
     "title": "Douyin music detail",
     "path": "/v1/douyin/music/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/music/get/"
+  },
+  {
+    "id": "douyin.music.search",
+    "platform": "douyin",
+    "name": "抖音音乐搜索",
+    "title": "Douyin music search",
+    "path": "/v1/douyin/music/search",
+    "params": [
+      "query",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/douyin/music/search/"
   },
   {
     "id": "douyin.trends.list",
@@ -391,10 +397,7 @@
     "title": "Douyin hot search board",
     "path": "/v1/douyin/trends/list",
     "params": [
-      "board",
-      "cursor",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/trends/list/"
   },
@@ -406,9 +409,7 @@
     "path": "/v1/douyin/users/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/users/get/"
   },
@@ -421,8 +422,6 @@
     "params": [
       "id",
       "window",
-      "view",
-      "fields",
       "ids"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/users/history/"
@@ -434,10 +433,7 @@
     "title": "Douyin user search",
     "path": "/v1/douyin/users/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/users/search/"
   },
@@ -449,10 +445,7 @@
     "path": "/v1/douyin/users/videos/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/users/videos/list/"
   },
@@ -464,10 +457,7 @@
     "path": "/v1/douyin/videos/comments/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/comments/list/"
   },
@@ -479,9 +469,7 @@
     "path": "/v1/douyin/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/get/"
   },
@@ -493,9 +481,7 @@
     "path": "/v1/douyin/videos/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/media/get/"
   },
@@ -507,11 +493,20 @@
     "path": "/v1/douyin/videos/metrics",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/metrics/"
+  },
+  {
+    "id": "douyin.videos.metrics.batch",
+    "platform": "douyin",
+    "name": "抖音批量查询播放量与互动",
+    "title": "Douyin batch video statistics",
+    "path": "/v1/douyin/videos/metrics/batch",
+    "params": [
+      "ids"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/douyin/videos/metrics/batch/"
   },
   {
     "id": "douyin.videos.related",
@@ -520,9 +515,7 @@
     "title": "Douyin related videos",
     "path": "/v1/douyin/videos/related",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/related/"
   },
@@ -535,10 +528,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/search/"
   },
@@ -552,9 +542,7 @@
       "id",
       "url",
       "speakers",
-      "job",
-      "view",
-      "fields"
+      "job"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/transcript/get/"
   },
@@ -565,10 +553,7 @@
     "title": "Douyin trending videos",
     "path": "/v1/douyin/videos/trending",
     "params": [
-      "board",
-      "cursor",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/videos/trending/"
   },
@@ -580,9 +565,7 @@
     "path": "/v1/douyin/xingtu/campaigns/list",
     "params": [
       "since",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/campaigns/list/"
   },
@@ -593,9 +576,7 @@
     "title": "Douyin Xingtu creator audience",
     "path": "/v1/douyin/xingtu/creators/audience/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/audience/get/"
   },
@@ -606,9 +587,7 @@
     "title": "Douyin Xingtu creator content mix",
     "path": "/v1/douyin/xingtu/creators/content_mix/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/content_mix/get/"
   },
@@ -619,9 +598,7 @@
     "title": "Douyin Xingtu creator conversion",
     "path": "/v1/douyin/xingtu/creators/conversion/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/conversion/get/"
   },
@@ -633,8 +610,6 @@
     "path": "/v1/douyin/xingtu/creators/get",
     "params": [
       "id",
-      "view",
-      "fields",
       "ids"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/get/"
@@ -646,9 +621,7 @@
     "title": "Douyin Xingtu creator content keywords",
     "path": "/v1/douyin/xingtu/creators/keywords/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/keywords/get/"
   },
@@ -660,9 +633,7 @@
     "path": "/v1/douyin/xingtu/creators/metrics",
     "params": [
       "id",
-      "window",
-      "view",
-      "fields"
+      "window"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/metrics/"
   },
@@ -673,9 +644,7 @@
     "title": "Douyin Xingtu creator rate card",
     "path": "/v1/douyin/xingtu/creators/rates/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/rates/get/"
   },
@@ -686,9 +655,7 @@
     "title": "Douyin Xingtu creator index scores",
     "path": "/v1/douyin/xingtu/creators/scores/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/scores/get/"
   },
@@ -706,10 +673,7 @@
       "cpm_min",
       "cpm_max",
       "gender",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/search/"
   },
@@ -720,10 +684,7 @@
     "title": "Douyin Xingtu creator video performance",
     "path": "/v1/douyin/xingtu/creators/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/creators/videos/list/"
   },
@@ -735,11 +696,22 @@
     "path": "/v1/douyin/xingtu/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/douyin/xingtu/videos/get/"
+  },
+  {
+    "id": "facebook.groups.posts.list",
+    "platform": "facebook",
+    "name": "Facebook 公开群组帖子",
+    "title": "Facebook public group posts",
+    "path": "/v1/facebook/groups/posts/list",
+    "params": [
+      "id",
+      "sort",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/facebook/groups/posts/list/"
   },
   {
     "id": "facebook.pages.get",
@@ -750,9 +722,7 @@
     "params": [
       "id",
       "username",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/facebook/pages/get/"
   },
@@ -765,10 +735,7 @@
     "params": [
       "id",
       "username",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/facebook/pages/posts/list/"
   },
@@ -779,10 +746,7 @@
     "title": "Facebook post comments",
     "path": "/v1/facebook/posts/comments/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/facebook/posts/comments/list/"
   },
@@ -793,9 +757,7 @@
     "title": "Facebook post detail",
     "path": "/v1/facebook/posts/get",
     "params": [
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/facebook/posts/get/"
   },
@@ -807,9 +769,7 @@
     "path": "/v1/google/ads/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/google/ads/get/"
   },
@@ -822,10 +782,7 @@
     "params": [
       "id",
       "region",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/google/advertisers/ads/list/"
   },
@@ -837,9 +794,7 @@
     "path": "/v1/google/advertisers/search",
     "params": [
       "query",
-      "region",
-      "view",
-      "fields"
+      "region"
     ],
     "doc": "https://onefeedapi.com/zh/apis/google/advertisers/search/"
   },
@@ -851,10 +806,7 @@
     "path": "/v1/instagram/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/comments/replies/list/"
   },
@@ -865,12 +817,33 @@
     "title": "Instagram hashtag posts",
     "path": "/v1/instagram/hashtags/posts/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/hashtags/posts/list/"
+  },
+  {
+    "id": "instagram.locations.get",
+    "platform": "instagram",
+    "name": "Instagram 地点详情",
+    "title": "Instagram location details",
+    "path": "/v1/instagram/locations/get",
+    "params": [
+      "id"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/instagram/locations/get/"
+  },
+  {
+    "id": "instagram.locations.posts.list",
+    "platform": "instagram",
+    "name": "Instagram 地点帖子",
+    "title": "Instagram location posts",
+    "path": "/v1/instagram/locations/posts/list",
+    "params": [
+      "id",
+      "sort",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/instagram/locations/posts/list/"
   },
   {
     "id": "instagram.posts.comments.list",
@@ -880,10 +853,7 @@
     "path": "/v1/instagram/posts/comments/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/posts/comments/list/"
   },
@@ -895,9 +865,7 @@
     "path": "/v1/instagram/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/posts/get/"
   },
@@ -909,9 +877,7 @@
     "path": "/v1/instagram/posts/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/posts/media/get/"
   },
@@ -923,11 +889,20 @@
     "path": "/v1/instagram/posts/transcript/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/posts/transcript/get/"
+  },
+  {
+    "id": "instagram.reels.search",
+    "platform": "instagram",
+    "name": "Instagram Reels 短视频搜索",
+    "title": "Instagram Reels search",
+    "path": "/v1/instagram/reels/search",
+    "params": [
+      "query"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/instagram/reels/search/"
   },
   {
     "id": "instagram.users.get",
@@ -936,9 +911,7 @@
     "title": "Instagram user profile",
     "path": "/v1/instagram/users/get",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/users/get/"
   },
@@ -950,12 +923,20 @@
     "path": "/v1/instagram/users/posts/list",
     "params": [
       "username",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/users/posts/list/"
+  },
+  {
+    "id": "instagram.users.related",
+    "platform": "instagram",
+    "name": "Instagram 相似账号推荐",
+    "title": "Related Instagram profiles",
+    "path": "/v1/instagram/users/related",
+    "params": [
+      "username"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/instagram/users/related/"
   },
   {
     "id": "instagram.users.search",
@@ -964,11 +945,43 @@
     "title": "Instagram user search",
     "path": "/v1/instagram/users/search",
     "params": [
-      "query",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/instagram/users/search/"
+  },
+  {
+    "id": "instagram.users.stories.list",
+    "platform": "instagram",
+    "name": "Instagram 限时动态",
+    "title": "Public Instagram Stories",
+    "path": "/v1/instagram/users/stories/list",
+    "params": [
+      "username"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/instagram/users/stories/list/"
+  },
+  {
+    "id": "instagram.users.tagged_posts.list",
+    "platform": "instagram",
+    "name": "Instagram 被标记的帖子",
+    "title": "Tagged Instagram posts",
+    "path": "/v1/instagram/users/tagged_posts/list",
+    "params": [
+      "username",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/instagram/users/tagged_posts/list/"
+  },
+  {
+    "id": "kuaishou.brands.trending",
+    "platform": "kuaishou",
+    "name": "快手行业品牌热榜",
+    "title": "Kuaishou brand rankings",
+    "path": "/v1/kuaishou/brands/trending",
+    "params": [
+      "category"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/kuaishou/brands/trending/"
   },
   {
     "id": "kuaishou.comments.replies.list",
@@ -978,12 +991,53 @@
     "path": "/v1/kuaishou/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/comments/replies/list/"
+  },
+  {
+    "id": "kuaishou.hotspots.list",
+    "platform": "kuaishou",
+    "name": "快手分类热点榜",
+    "title": "Kuaishou topic charts",
+    "path": "/v1/kuaishou/hotspots/list",
+    "params": [
+      "board"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/kuaishou/hotspots/list/"
+  },
+  {
+    "id": "kuaishou.live.rooms.trending",
+    "platform": "kuaishou",
+    "name": "快手直播间热榜",
+    "title": "Kuaishou live room rankings",
+    "path": "/v1/kuaishou/live/rooms/trending",
+    "params": [
+      "board"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/kuaishou/live/rooms/trending/"
+  },
+  {
+    "id": "kuaishou.live.users.get",
+    "platform": "kuaishou",
+    "name": "快手主播开播状态",
+    "title": "Kuaishou creator live status",
+    "path": "/v1/kuaishou/live/users/get",
+    "params": [
+      "id"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/kuaishou/live/users/get/"
+  },
+  {
+    "id": "kuaishou.music.trending",
+    "platform": "kuaishou",
+    "name": "快手热门音乐榜",
+    "title": "Kuaishou trending music",
+    "path": "/v1/kuaishou/music/trending",
+    "params": [
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/kuaishou/music/trending/"
   },
   {
     "id": "kuaishou.trends.list",
@@ -991,10 +1045,7 @@
     "name": "快手热榜",
     "title": "Kuaishou hot list",
     "path": "/v1/kuaishou/trends/list",
-    "params": [
-      "view",
-      "fields"
-    ],
+    "params": [],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/trends/list/"
   },
   {
@@ -1004,9 +1055,7 @@
     "title": "Kuaishou user profile",
     "path": "/v1/kuaishou/users/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/users/get/"
   },
@@ -1020,10 +1069,7 @@
       "query",
       "filter",
       "gender",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/users/search/"
   },
@@ -1035,10 +1081,7 @@
     "path": "/v1/kuaishou/users/videos/list",
     "params": [
       "id",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/users/videos/list/"
   },
@@ -1050,10 +1093,7 @@
     "path": "/v1/kuaishou/videos/comments/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/videos/comments/list/"
   },
@@ -1065,9 +1105,7 @@
     "path": "/v1/kuaishou/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/videos/get/"
   },
@@ -1079,9 +1117,7 @@
     "path": "/v1/kuaishou/videos/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/videos/media/get/"
   },
@@ -1095,10 +1131,7 @@
       "query",
       "sort",
       "published_within",
-      "duration",
-      "cursor",
-      "view",
-      "fields"
+      "duration"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/videos/search/"
   },
@@ -1112,9 +1145,7 @@
       "id",
       "url",
       "speakers",
-      "job",
-      "view",
-      "fields"
+      "job"
     ],
     "doc": "https://onefeedapi.com/zh/apis/kuaishou/videos/transcript/get/"
   },
@@ -1126,9 +1157,7 @@
     "path": "/v1/linkedin/ads/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/ads/get/"
   },
@@ -1141,10 +1170,7 @@
     "params": [
       "query",
       "advertiser",
-      "region",
-      "cursor",
-      "view",
-      "fields"
+      "region"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/ads/search/"
   },
@@ -1156,9 +1182,7 @@
     "path": "/v1/linkedin/companies/get",
     "params": [
       "username",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/companies/get/"
   },
@@ -1170,11 +1194,20 @@
     "path": "/v1/linkedin/companies/posts/list",
     "params": [
       "username",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/companies/posts/list/"
+  },
+  {
+    "id": "linkedin.companies.search",
+    "platform": "linkedin",
+    "name": "LinkedIn 公司搜索",
+    "title": "LinkedIn company search",
+    "path": "/v1/linkedin/companies/search",
+    "params": [
+      "query"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/linkedin/companies/search/"
   },
   {
     "id": "linkedin.posts.get",
@@ -1184,9 +1217,7 @@
     "path": "/v1/linkedin/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/posts/get/"
   },
@@ -1198,10 +1229,7 @@
     "path": "/v1/linkedin/posts/search",
     "params": [
       "query",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/posts/search/"
   },
@@ -1213,9 +1241,7 @@
     "path": "/v1/linkedin/posts/transcript/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/linkedin/posts/transcript/get/"
   },
@@ -1227,9 +1253,7 @@
     "path": "/v1/meta/ads/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/meta/ads/get/"
   },
@@ -1243,10 +1267,7 @@
       "query",
       "region",
       "sort",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/meta/ads/search/"
   },
@@ -1258,9 +1279,7 @@
     "path": "/v1/meta/ads/transcript/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/meta/ads/transcript/get/"
   },
@@ -1274,10 +1293,7 @@
       "id",
       "region",
       "sort",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/meta/advertisers/ads/list/"
   },
@@ -1288,9 +1304,7 @@
     "title": "Meta advertiser search",
     "path": "/v1/meta/advertisers/search",
     "params": [
-      "query",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/meta/advertisers/search/"
   },
@@ -1302,9 +1316,7 @@
     "path": "/v1/pinterest/pins/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/pinterest/pins/get/"
   },
@@ -1315,10 +1327,7 @@
     "title": "Pinterest pin search",
     "path": "/v1/pinterest/pins/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/pinterest/pins/search/"
   },
@@ -1331,10 +1340,7 @@
     "params": [
       "id",
       "url",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/posts/comments/list/"
   },
@@ -1346,9 +1352,7 @@
     "path": "/v1/reddit/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/posts/get/"
   },
@@ -1361,10 +1365,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/posts/search/"
   },
@@ -1376,9 +1377,7 @@
     "path": "/v1/reddit/posts/transcript/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/posts/transcript/get/"
   },
@@ -1389,10 +1388,7 @@
     "title": "Reddit popular posts",
     "path": "/v1/reddit/posts/trending",
     "params": [
-      "board",
-      "cursor",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/posts/trending/"
   },
@@ -1403,9 +1399,7 @@
     "title": "Reddit community profile",
     "path": "/v1/reddit/subreddits/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/subreddits/get/"
   },
@@ -1418,10 +1412,7 @@
     "params": [
       "id",
       "sort",
-      "window",
-      "cursor",
-      "view",
-      "fields"
+      "window"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/subreddits/posts/list/"
   },
@@ -1432,9 +1423,7 @@
     "title": "Reddit trending searches",
     "path": "/v1/reddit/trends/list",
     "params": [
-      "board",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/trends/list/"
   },
@@ -1445,9 +1434,7 @@
     "title": "Reddit user profile",
     "path": "/v1/reddit/users/get",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/users/get/"
   },
@@ -1458,10 +1445,7 @@
     "title": "Reddit user posts",
     "path": "/v1/reddit/users/posts/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/users/posts/list/"
   },
@@ -1472,9 +1456,7 @@
     "title": "Reddit user active communities",
     "path": "/v1/reddit/users/subreddits/list",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/reddit/users/subreddits/list/"
   },
@@ -1485,9 +1467,7 @@
     "title": "Telegram channel profile",
     "path": "/v1/telegram/channels/get",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/telegram/channels/get/"
   },
@@ -1498,10 +1478,7 @@
     "title": "Telegram channel messages",
     "path": "/v1/telegram/channels/messages/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/telegram/channels/messages/list/"
   },
@@ -1513,9 +1490,7 @@
     "path": "/v1/telegram/messages/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/telegram/messages/get/"
   },
@@ -1527,9 +1502,7 @@
     "path": "/v1/threads/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/threads/posts/get/"
   },
@@ -1542,9 +1515,7 @@
     "params": [
       "query",
       "since",
-      "until",
-      "view",
-      "fields"
+      "until"
     ],
     "doc": "https://onefeedapi.com/zh/apis/threads/posts/search/"
   },
@@ -1555,9 +1526,7 @@
     "title": "Threads user profile",
     "path": "/v1/threads/users/get",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/threads/users/get/"
   },
@@ -1568,9 +1537,7 @@
     "title": "Threads user posts",
     "path": "/v1/threads/users/posts/list",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/threads/users/posts/list/"
   },
@@ -1582,9 +1549,7 @@
     "path": "/v1/tiktok/ads/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/ads/get/"
   },
@@ -1596,10 +1561,7 @@
     "path": "/v1/tiktok/ads/search",
     "params": [
       "query",
-      "advertiser",
-      "cursor",
-      "view",
-      "fields"
+      "advertiser"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/ads/search/"
   },
@@ -1611,10 +1573,7 @@
     "path": "/v1/tiktok/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/comments/replies/list/"
   },
@@ -1625,9 +1584,7 @@
     "title": "TikTok Creative Center Top Ad detail",
     "path": "/v1/tiktok/creative_center/ads/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/creative_center/ads/get/"
   },
@@ -1641,12 +1598,23 @@
       "query",
       "region",
       "window",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/creative_center/ads/search/"
+  },
+  {
+    "id": "tiktok.creative_center.ads.top.search",
+    "platform": "tiktok",
+    "name": "TikTok 创意中心热门广告搜索",
+    "title": "TikTok Creative Center Top Ads search",
+    "path": "/v1/tiktok/creative_center/ads/top/search",
+    "params": [
+      "query",
+      "country",
+      "window",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/tiktok/creative_center/ads/top/search/"
   },
   {
     "id": "tiktok.hashtags.videos.list",
@@ -1655,12 +1623,30 @@
     "title": "TikTok hashtag videos",
     "path": "/v1/tiktok/hashtags/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/hashtags/videos/list/"
+  },
+  {
+    "id": "tiktok.live.streamers.trending",
+    "platform": "tiktok",
+    "name": "TikTok 美国直播带货榜",
+    "title": "TikTok US live shopping leaderboard",
+    "path": "/v1/tiktok/live/streamers/trending",
+    "params": [],
+    "doc": "https://onefeedapi.com/zh/apis/tiktok/live/streamers/trending/"
+  },
+  {
+    "id": "tiktok.music.videos.list",
+    "platform": "tiktok",
+    "name": "TikTok 同款音乐视频",
+    "title": "TikTok videos using a sound",
+    "path": "/v1/tiktok/music/videos/list",
+    "params": [
+      "id",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/tiktok/music/videos/list/"
   },
   {
     "id": "tiktok.shop.products.get",
@@ -1669,9 +1655,7 @@
     "title": "TikTok Shop product detail",
     "path": "/v1/tiktok/shop/products/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/shop/products/get/"
   },
@@ -1682,9 +1666,7 @@
     "title": "TikTok Shop product reviews",
     "path": "/v1/tiktok/shop/products/reviews/list",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/shop/products/reviews/list/"
   },
@@ -1695,9 +1677,7 @@
     "title": "TikTok Shop product search",
     "path": "/v1/tiktok/shop/products/search",
     "params": [
-      "query",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/shop/products/search/"
   },
@@ -1708,10 +1688,7 @@
     "title": "TikTok Shop seller products",
     "path": "/v1/tiktok/shop/sellers/products/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/shop/sellers/products/list/"
   },
@@ -1722,10 +1699,7 @@
     "title": "TikTok user followers",
     "path": "/v1/tiktok/users/followers/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/users/followers/list/"
   },
@@ -1737,9 +1711,7 @@
     "path": "/v1/tiktok/users/get",
     "params": [
       "id",
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/users/get/"
   },
@@ -1750,10 +1722,7 @@
     "title": "TikTok user search",
     "path": "/v1/tiktok/users/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/users/search/"
   },
@@ -1765,10 +1734,7 @@
     "path": "/v1/tiktok/users/videos/list",
     "params": [
       "username",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/users/videos/list/"
   },
@@ -1780,10 +1746,7 @@
     "path": "/v1/tiktok/videos/comments/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/videos/comments/list/"
   },
@@ -1795,9 +1758,7 @@
     "path": "/v1/tiktok/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/videos/get/"
   },
@@ -1809,9 +1770,7 @@
     "path": "/v1/tiktok/videos/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/videos/media/get/"
   },
@@ -1824,10 +1783,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/videos/search/"
   },
@@ -1840,11 +1796,125 @@
     "params": [
       "id",
       "url",
-      "lang",
-      "view",
-      "fields"
+      "lang"
     ],
     "doc": "https://onefeedapi.com/zh/apis/tiktok/videos/transcript/get/"
+  },
+  {
+    "id": "tiktok.videos.trending",
+    "platform": "tiktok",
+    "name": "TikTok 各国热门视频",
+    "title": "TikTok regional video feed",
+    "path": "/v1/tiktok/videos/trending",
+    "params": [
+      "country"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/tiktok/videos/trending/"
+  },
+  {
+    "id": "toutiao.comments.replies.list",
+    "platform": "toutiao",
+    "name": "今日头条评论回复",
+    "title": "Toutiao comment replies",
+    "path": "/v1/toutiao/comments/replies/list",
+    "params": [
+      "id",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/comments/replies/list/"
+  },
+  {
+    "id": "toutiao.keywords.related",
+    "platform": "toutiao",
+    "name": "今日头条搜索联想词",
+    "title": "Toutiao keyword suggestions",
+    "path": "/v1/toutiao/keywords/related",
+    "params": [
+      "query"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/keywords/related/"
+  },
+  {
+    "id": "toutiao.posts.comments.list",
+    "platform": "toutiao",
+    "name": "今日头条文章评论",
+    "title": "Toutiao post comments",
+    "path": "/v1/toutiao/posts/comments/list",
+    "params": [
+      "id",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/posts/comments/list/"
+  },
+  {
+    "id": "toutiao.posts.get",
+    "platform": "toutiao",
+    "name": "今日头条文章详情",
+    "title": "Toutiao post detail",
+    "path": "/v1/toutiao/posts/get",
+    "params": [
+      "id"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/posts/get/"
+  },
+  {
+    "id": "toutiao.posts.search",
+    "platform": "toutiao",
+    "name": "今日头条文章搜索",
+    "title": "Toutiao post search",
+    "path": "/v1/toutiao/posts/search",
+    "params": [
+      "query",
+      "publish_time_range",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/posts/search/"
+  },
+  {
+    "id": "toutiao.trends.list",
+    "platform": "toutiao",
+    "name": "今日头条热榜",
+    "title": "Toutiao trending topics",
+    "path": "/v1/toutiao/trends/list",
+    "params": [],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/trends/list/"
+  },
+  {
+    "id": "toutiao.users.get",
+    "platform": "toutiao",
+    "name": "今日头条作者资料",
+    "title": "Toutiao author profile",
+    "path": "/v1/toutiao/users/get",
+    "params": [
+      "id"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/users/get/"
+  },
+  {
+    "id": "toutiao.users.posts.list",
+    "platform": "toutiao",
+    "name": "今日头条作者作品列表",
+    "title": "Toutiao creator posts",
+    "path": "/v1/toutiao/users/posts/list",
+    "params": [
+      "id",
+      "content_type",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/users/posts/list/"
+  },
+  {
+    "id": "toutiao.users.search",
+    "platform": "toutiao",
+    "name": "今日头条作者搜索",
+    "title": "Toutiao creator search",
+    "path": "/v1/toutiao/users/search",
+    "params": [
+      "query",
+      "publish_time_range",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/toutiao/users/search/"
   },
   {
     "id": "wechat.accounts.search",
@@ -1853,10 +1923,7 @@
     "title": "WeChat Official Account live search",
     "path": "/v1/wechat/accounts/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat/accounts/search/"
   },
@@ -1870,10 +1937,7 @@
       "query",
       "sort",
       "published_within",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat/backup/posts/search/"
   },
@@ -1884,9 +1948,7 @@
     "title": "WeChat Index",
     "path": "/v1/wechat/index/keywords/history",
     "params": [
-      "keyword",
-      "view",
-      "fields"
+      "keyword"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat/index/keywords/history/"
   },
@@ -1897,9 +1959,7 @@
     "title": "WeChat Search suggestions",
     "path": "/v1/wechat/keywords/related",
     "params": [
-      "keyword",
-      "view",
-      "fields"
+      "keyword"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat/keywords/related/"
   },
@@ -1910,9 +1970,7 @@
     "title": "WeChat mini program search",
     "path": "/v1/wechat/miniprograms/search",
     "params": [
-      "query",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat/miniprograms/search/"
   },
@@ -1926,10 +1984,7 @@
       "query",
       "sort",
       "published_within",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat/posts/search/"
   },
@@ -1940,9 +1995,7 @@
     "title": "WeChat Channels account profile (backup)",
     "path": "/v1/wechat_channels/backup/users/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/backup/users/get/"
   },
@@ -1953,10 +2006,7 @@
     "title": "WeChat Channels account videos (backup)",
     "path": "/v1/wechat_channels/backup/users/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/backup/users/videos/list/"
   },
@@ -1969,10 +2019,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/backup/videos/search/"
   },
@@ -1983,10 +2030,7 @@
     "title": "WeChat Channels collection videos",
     "path": "/v1/wechat_channels/collections/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/collections/videos/list/"
   },
@@ -1998,10 +2042,7 @@
     "path": "/v1/wechat_channels/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/comments/replies/list/"
   },
@@ -2012,9 +2053,7 @@
     "title": "WeChat Channels account collections",
     "path": "/v1/wechat_channels/users/collections/list",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/users/collections/list/"
   },
@@ -2025,9 +2064,7 @@
     "title": "WeChat Channels account profile",
     "path": "/v1/wechat_channels/users/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/users/get/"
   },
@@ -2038,9 +2075,7 @@
     "title": "WeChat Channels live replays",
     "path": "/v1/wechat_channels/users/live_replays/list",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/users/live_replays/list/"
   },
@@ -2051,9 +2086,7 @@
     "title": "WeChat Channels account search",
     "path": "/v1/wechat_channels/users/search",
     "params": [
-      "query",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/users/search/"
   },
@@ -2064,10 +2097,7 @@
     "title": "WeChat Channels account videos",
     "path": "/v1/wechat_channels/users/videos/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/users/videos/list/"
   },
@@ -2078,10 +2108,7 @@
     "title": "WeChat Channels video comments",
     "path": "/v1/wechat_channels/videos/comments/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/comments/list/"
   },
@@ -2094,9 +2121,7 @@
     "params": [
       "id",
       "url",
-      "export_id",
-      "view",
-      "fields"
+      "export_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/get/"
   },
@@ -2109,9 +2134,7 @@
     "params": [
       "id",
       "url",
-      "export_id",
-      "view",
-      "fields"
+      "export_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/media/get/"
   },
@@ -2122,9 +2145,7 @@
     "title": "WeChat Channels video stats",
     "path": "/v1/wechat_channels/videos/metrics",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/metrics/"
   },
@@ -2137,10 +2158,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/search/"
   },
@@ -2151,11 +2169,20 @@
     "title": "WeChat Channels video share link",
     "path": "/v1/wechat_channels/videos/share_link/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/share_link/get/"
+  },
+  {
+    "id": "wechat_channels.videos.transcript.batch",
+    "platform": "wechat_channels",
+    "name": "视频号批量转写与时间戳",
+    "title": "WeChat Channels batch transcription",
+    "path": "/v1/wechat_channels/videos/transcript/batch",
+    "params": [
+      "urls"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/transcript/batch/"
   },
   {
     "id": "wechat_channels.videos.transcript.get",
@@ -2168,9 +2195,7 @@
       "url",
       "export_id",
       "speakers",
-      "job",
-      "view",
-      "fields"
+      "job"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_channels/videos/transcript/get/"
   },
@@ -2182,10 +2207,7 @@
     "path": "/v1/wechat_mp/accounts/articles/list",
     "params": [
       "id",
-      "tab",
-      "cursor",
-      "view",
-      "fields"
+      "tab"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/accounts/articles/list/"
   },
@@ -2196,9 +2218,7 @@
     "title": "WeChat Official Account profile",
     "path": "/v1/wechat_mp/accounts/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/accounts/get/"
   },
@@ -2209,9 +2229,7 @@
     "title": "WeChat Official Account owner",
     "path": "/v1/wechat_mp/accounts/owner/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/accounts/owner/get/"
   },
@@ -2223,9 +2241,7 @@
     "path": "/v1/wechat_mp/accounts/search",
     "params": [
       "query",
-      "limit",
-      "view",
-      "fields"
+      "limit"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/accounts/search/"
   },
@@ -2236,12 +2252,20 @@
     "title": "WeChat Official Account article comments",
     "path": "/v1/wechat_mp/articles/comments/list",
     "params": [
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/articles/comments/list/"
+  },
+  {
+    "id": "wechat_mp.articles.export",
+    "platform": "wechat_mp",
+    "name": "微信公众号文章批量导出",
+    "title": "WeChat article batch export",
+    "path": "/v1/wechat_mp/articles/export",
+    "params": [
+      "urls"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/wechat_mp/articles/export/"
   },
   {
     "id": "wechat_mp.articles.get",
@@ -2250,9 +2274,7 @@
     "title": "WeChat Official Account article detail",
     "path": "/v1/wechat_mp/articles/get",
     "params": [
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/articles/get/"
   },
@@ -2263,11 +2285,20 @@
     "title": "WeChat Official Account article stats",
     "path": "/v1/wechat_mp/articles/metrics",
     "params": [
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/articles/metrics/"
+  },
+  {
+    "id": "wechat_mp.articles.trending",
+    "platform": "wechat_mp",
+    "name": "微信公众号爆款文章榜",
+    "title": "Trending WeChat articles",
+    "path": "/v1/wechat_mp/articles/trending",
+    "params": [
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/wechat_mp/articles/trending/"
   },
   {
     "id": "wechat_mp.comments.replies.list",
@@ -2277,11 +2308,24 @@
     "path": "/v1/wechat_mp/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/wechat_mp/comments/replies/list/"
+  },
+  {
+    "id": "wechat_mp.huxuan.creators.articles.list",
+    "platform": "wechat_mp",
+    "name": "微信公众号互选文章列表",
+    "title": "WeChat Huxuan creator articles",
+    "path": "/v1/wechat_mp/huxuan/creators/articles/list",
+    "params": [
+      "id",
+      "start_date",
+      "end_date",
+      "type",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/wechat_mp/huxuan/creators/articles/list/"
   },
   {
     "id": "weibo.backup.trends.list",
@@ -2290,9 +2334,7 @@
     "title": "Weibo hot search board (backup)",
     "path": "/v1/weibo/backup/trends/list",
     "params": [
-      "board",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/backup/trends/list/"
   },
@@ -2303,10 +2345,7 @@
     "title": "Weibo comment replies",
     "path": "/v1/weibo/comments/replies/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/comments/replies/list/"
   },
@@ -2318,10 +2357,7 @@
     "path": "/v1/weibo/posts/comments/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/posts/comments/list/"
   },
@@ -2333,9 +2369,7 @@
     "path": "/v1/weibo/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/posts/get/"
   },
@@ -2347,9 +2381,7 @@
     "path": "/v1/weibo/posts/likers/list",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/posts/likers/list/"
   },
@@ -2361,11 +2393,21 @@
     "path": "/v1/weibo/posts/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/posts/media/get/"
+  },
+  {
+    "id": "weibo.posts.reposts.list",
+    "platform": "weibo",
+    "name": "微博转发列表",
+    "title": "Weibo reposts",
+    "path": "/v1/weibo/posts/reposts/list",
+    "params": [
+      "id",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/weibo/posts/reposts/list/"
   },
   {
     "id": "weibo.posts.search",
@@ -2374,12 +2416,25 @@
     "title": "Weibo realtime search",
     "path": "/v1/weibo/posts/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/posts/search/"
+  },
+  {
+    "id": "weibo.posts.timerange.search",
+    "platform": "weibo",
+    "name": "微博按时间范围搜索",
+    "title": "Weibo date range search",
+    "path": "/v1/weibo/posts/timerange/search",
+    "params": [
+      "query",
+      "since",
+      "until",
+      "only",
+      "media",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/weibo/posts/timerange/search/"
   },
   {
     "id": "weibo.posts.transcript.get",
@@ -2391,11 +2446,21 @@
       "id",
       "url",
       "speakers",
-      "job",
-      "view",
-      "fields"
+      "job"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/posts/transcript/get/"
+  },
+  {
+    "id": "weibo.topics.search",
+    "platform": "weibo",
+    "name": "微博话题搜索",
+    "title": "Weibo topic search",
+    "path": "/v1/weibo/topics/search",
+    "params": [
+      "query",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/weibo/topics/search/"
   },
   {
     "id": "weibo.trends.list",
@@ -2404,9 +2469,7 @@
     "title": "Weibo hot search board",
     "path": "/v1/weibo/trends/list",
     "params": [
-      "board",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/trends/list/"
   },
@@ -2417,10 +2480,7 @@
     "title": "Weibo user followers",
     "path": "/v1/weibo/users/followers/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/users/followers/list/"
   },
@@ -2431,9 +2491,7 @@
     "title": "Weibo user profile",
     "path": "/v1/weibo/users/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/users/get/"
   },
@@ -2444,10 +2502,7 @@
     "title": "Weibo user posts",
     "path": "/v1/weibo/users/posts/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/users/posts/list/"
   },
@@ -2458,10 +2513,7 @@
     "title": "Weibo user search",
     "path": "/v1/weibo/users/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/weibo/users/search/"
   },
@@ -2472,9 +2524,7 @@
     "title": "X community profile",
     "path": "/v1/x/communities/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/communities/get/"
   },
@@ -2485,10 +2535,7 @@
     "title": "X community members",
     "path": "/v1/x/communities/members/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/communities/members/list/"
   },
@@ -2499,10 +2546,7 @@
     "title": "X community posts",
     "path": "/v1/x/communities/posts/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/communities/posts/list/"
   },
@@ -2513,9 +2557,7 @@
     "title": "X list followers",
     "path": "/v1/x/lists/followers/list",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/lists/followers/list/"
   },
@@ -2526,10 +2568,7 @@
     "title": "X list members",
     "path": "/v1/x/lists/members/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/lists/members/list/"
   },
@@ -2540,10 +2579,7 @@
     "title": "X list posts",
     "path": "/v1/x/lists/posts/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/lists/posts/list/"
   },
@@ -2554,9 +2590,7 @@
     "title": "X article detail",
     "path": "/v1/x/posts/article/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/article/get/"
   },
@@ -2568,9 +2602,7 @@
     "path": "/v1/x/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/get/"
   },
@@ -2582,10 +2614,7 @@
     "path": "/v1/x/posts/quotes/list",
     "params": [
       "id",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/quotes/list/"
   },
@@ -2596,10 +2625,7 @@
     "title": "X post replies",
     "path": "/v1/x/posts/replies/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/replies/list/"
   },
@@ -2610,10 +2636,7 @@
     "title": "X post retweeters",
     "path": "/v1/x/posts/retweeters/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/retweeters/list/"
   },
@@ -2625,10 +2648,7 @@
     "path": "/v1/x/posts/search",
     "params": [
       "query",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/search/"
   },
@@ -2640,9 +2660,7 @@
     "path": "/v1/x/posts/transcript/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/posts/transcript/get/"
   },
@@ -2653,10 +2671,7 @@
     "title": "X thread context",
     "path": "/v1/x/threads/posts/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/threads/posts/list/"
   },
@@ -2668,9 +2683,7 @@
     "path": "/v1/x/trends/list",
     "params": [
       "board",
-      "region",
-      "view",
-      "fields"
+      "region"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/trends/list/"
   },
@@ -2681,10 +2694,7 @@
     "title": "X user followers",
     "path": "/v1/x/users/followers/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/users/followers/list/"
   },
@@ -2695,10 +2705,7 @@
     "title": "X user following",
     "path": "/v1/x/users/following/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/users/following/list/"
   },
@@ -2711,8 +2718,6 @@
     "params": [
       "id",
       "username",
-      "view",
-      "fields",
       "ids"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/users/get/"
@@ -2724,10 +2729,7 @@
     "title": "X user mentions",
     "path": "/v1/x/users/mentions/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/users/mentions/list/"
   },
@@ -2739,10 +2741,7 @@
     "path": "/v1/x/users/posts/list",
     "params": [
       "username",
-      "tab",
-      "cursor",
-      "view",
-      "fields"
+      "tab"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/users/posts/list/"
   },
@@ -2753,10 +2752,7 @@
     "title": "X user search",
     "path": "/v1/x/users/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/x/users/search/"
   },
@@ -2768,10 +2764,7 @@
     "path": "/v1/xiaohongshu/comments/replies/list",
     "params": [
       "id",
-      "post_id",
-      "cursor",
-      "view",
-      "fields"
+      "post_id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/comments/replies/list/"
   },
@@ -2782,10 +2775,7 @@
     "title": "Xiaohongshu image search",
     "path": "/v1/xiaohongshu/images/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/images/search/"
   },
@@ -2796,11 +2786,20 @@
     "title": "Xiaohongshu search suggestions",
     "path": "/v1/xiaohongshu/keywords/related",
     "params": [
-      "keyword",
-      "view",
-      "fields"
+      "keyword"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/keywords/related/"
+  },
+  {
+    "id": "xiaohongshu.notes.batch",
+    "platform": "xiaohongshu",
+    "name": "小红书批量获取笔记详情",
+    "title": "Xiaohongshu batch note details",
+    "path": "/v1/xiaohongshu/notes/batch",
+    "params": [
+      "notes"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/notes/batch/"
   },
   {
     "id": "xiaohongshu.notes.comments.list",
@@ -2811,10 +2810,7 @@
     "params": [
       "id",
       "url",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/notes/comments/list/"
   },
@@ -2826,9 +2822,7 @@
     "path": "/v1/xiaohongshu/notes/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/notes/get/"
   },
@@ -2840,9 +2834,7 @@
     "path": "/v1/xiaohongshu/notes/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/notes/media/get/"
   },
@@ -2856,12 +2848,20 @@
       "query",
       "sort",
       "type",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/notes/search/"
+  },
+  {
+    "id": "xiaohongshu.notes.text.get",
+    "platform": "xiaohongshu",
+    "name": "小红书图文笔记 OCR 文字提取",
+    "title": "Xiaohongshu image note OCR",
+    "path": "/v1/xiaohongshu/notes/text/get",
+    "params": [
+      "id"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/notes/text/get/"
   },
   {
     "id": "xiaohongshu.pgy.creators.audience.get",
@@ -2870,9 +2870,7 @@
     "title": "Xiaohongshu PGY creator audience profile",
     "path": "/v1/xiaohongshu/pgy/creators/audience/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/audience/get/"
   },
@@ -2885,9 +2883,7 @@
     "params": [
       "id",
       "window",
-      "tab",
-      "view",
-      "fields"
+      "tab"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/costs/history/"
   },
@@ -2899,9 +2895,7 @@
     "path": "/v1/xiaohongshu/pgy/creators/costs/metrics",
     "params": [
       "id",
-      "tab",
-      "view",
-      "fields"
+      "tab"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/costs/metrics/"
   },
@@ -2913,9 +2907,7 @@
     "path": "/v1/xiaohongshu/pgy/creators/followers/history",
     "params": [
       "id",
-      "window",
-      "view",
-      "fields"
+      "window"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/followers/history/"
   },
@@ -2926,9 +2918,7 @@
     "title": "Xiaohongshu PGY creator follower summary",
     "path": "/v1/xiaohongshu/pgy/creators/followers/metrics",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/followers/metrics/"
   },
@@ -2939,9 +2929,7 @@
     "title": "Xiaohongshu PGY creator detail",
     "path": "/v1/xiaohongshu/pgy/creators/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/get/"
   },
@@ -2954,9 +2942,7 @@
     "params": [
       "id",
       "window",
-      "tab",
-      "view",
-      "fields"
+      "tab"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/metrics/"
   },
@@ -2973,10 +2959,7 @@
       "sort",
       "traffic",
       "feature_tag",
-      "category",
-      "cursor",
-      "view",
-      "fields"
+      "category"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/notes/list/"
   },
@@ -2987,10 +2970,7 @@
     "title": "Xiaohongshu PGY similar creators",
     "path": "/v1/xiaohongshu/pgy/creators/related",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/related/"
   },
@@ -3021,10 +3001,7 @@
       "audience_gender",
       "audience_age",
       "industry",
-      "exclude",
-      "cursor",
-      "view",
-      "fields"
+      "exclude"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/creators/search/"
   },
@@ -3035,9 +3012,7 @@
     "title": "Xiaohongshu PGY keyword search index",
     "path": "/v1/xiaohongshu/pgy/keywords/history",
     "params": [
-      "keyword",
-      "view",
-      "fields"
+      "keyword"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/keywords/history/"
   },
@@ -3048,9 +3023,7 @@
     "title": "Xiaohongshu PGY related keywords",
     "path": "/v1/xiaohongshu/pgy/keywords/related",
     "params": [
-      "keyword",
-      "view",
-      "fields"
+      "keyword"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/keywords/related/"
   },
@@ -3061,9 +3034,7 @@
     "title": "Xiaohongshu PGY note metrics",
     "path": "/v1/xiaohongshu/pgy/notes/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/notes/get/"
   },
@@ -3077,10 +3048,7 @@
       "board",
       "query",
       "window",
-      "type",
-      "cursor",
-      "view",
-      "fields"
+      "type"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/pgy/notes/trending/"
   },
@@ -3091,9 +3059,7 @@
     "title": "Xiaohongshu product detail",
     "path": "/v1/xiaohongshu/shop/products/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/shop/products/get/"
   },
@@ -3104,9 +3070,7 @@
     "title": "Xiaohongshu product reviews",
     "path": "/v1/xiaohongshu/shop/products/reviews/list",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/shop/products/reviews/list/"
   },
@@ -3117,10 +3081,7 @@
     "title": "Xiaohongshu product search",
     "path": "/v1/xiaohongshu/shop/products/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/shop/products/search/"
   },
@@ -3131,9 +3092,7 @@
     "title": "Xiaohongshu topic detail",
     "path": "/v1/xiaohongshu/topics/get",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/topics/get/"
   },
@@ -3144,9 +3103,7 @@
     "title": "Xiaohongshu topic notes",
     "path": "/v1/xiaohongshu/topics/notes/list",
     "params": [
-      "id",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/topics/notes/list/"
   },
@@ -3157,10 +3114,7 @@
     "title": "Xiaohongshu trends",
     "path": "/v1/xiaohongshu/trends/list",
     "params": [
-      "board",
-      "cursor",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/trends/list/"
   },
@@ -3172,9 +3126,7 @@
     "path": "/v1/xiaohongshu/users/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/users/get/"
   },
@@ -3186,10 +3138,7 @@
     "path": "/v1/xiaohongshu/users/notes/list",
     "params": [
       "id",
-      "url",
-      "cursor",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/users/notes/list/"
   },
@@ -3200,10 +3149,7 @@
     "title": "Xiaohongshu user search",
     "path": "/v1/xiaohongshu/users/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/users/search/"
   },
@@ -3215,9 +3161,7 @@
     "path": "/v1/xiaohongshu/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/videos/get/"
   },
@@ -3229,9 +3173,7 @@
     "path": "/v1/xiaohongshu/videos/media/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/videos/media/get/"
   },
@@ -3245,9 +3187,7 @@
       "id",
       "url",
       "speakers",
-      "job",
-      "view",
-      "fields"
+      "job"
     ],
     "doc": "https://onefeedapi.com/zh/apis/xiaohongshu/videos/transcript/get/"
   },
@@ -3259,9 +3199,7 @@
     "path": "/v1/youtube/channels/get",
     "params": [
       "id",
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/channels/get/"
   },
@@ -3273,10 +3211,7 @@
     "path": "/v1/youtube/channels/posts/list",
     "params": [
       "id",
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/channels/posts/list/"
   },
@@ -3287,10 +3222,7 @@
     "title": "YouTube channel search",
     "path": "/v1/youtube/channels/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/channels/search/"
   },
@@ -3304,10 +3236,7 @@
       "id",
       "username",
       "type",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/channels/videos/list/"
   },
@@ -3318,10 +3247,7 @@
     "title": "YouTube comment replies",
     "path": "/v1/youtube/comments/replies/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/comments/replies/list/"
   },
@@ -3333,9 +3259,7 @@
     "path": "/v1/youtube/posts/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/posts/get/"
   },
@@ -3348,10 +3272,7 @@
     "params": [
       "id",
       "url",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/videos/comments/list/"
   },
@@ -3363,9 +3284,7 @@
     "path": "/v1/youtube/videos/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/videos/get/"
   },
@@ -3378,10 +3297,7 @@
     "params": [
       "query",
       "sort",
-      "published_within",
-      "cursor",
-      "view",
-      "fields"
+      "published_within"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/videos/search/"
   },
@@ -3394,9 +3310,7 @@
     "params": [
       "id",
       "url",
-      "lang",
-      "view",
-      "fields"
+      "lang"
     ],
     "doc": "https://onefeedapi.com/zh/apis/youtube/videos/transcript/get/"
   },
@@ -3407,10 +3321,7 @@
     "title": "Zhihu answer comments",
     "path": "/v1/zhihu/answers/comments/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/answers/comments/list/"
   },
@@ -3422,9 +3333,7 @@
     "path": "/v1/zhihu/answers/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/answers/get/"
   },
@@ -3436,9 +3345,7 @@
     "path": "/v1/zhihu/articles/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/articles/get/"
   },
@@ -3449,10 +3356,7 @@
     "title": "Zhihu column articles",
     "path": "/v1/zhihu/columns/articles/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/columns/articles/list/"
   },
@@ -3463,10 +3367,7 @@
     "title": "Zhihu comment replies",
     "path": "/v1/zhihu/comments/replies/list",
     "params": [
-      "id",
-      "cursor",
-      "view",
-      "fields"
+      "id"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/comments/replies/list/"
   },
@@ -3478,9 +3379,7 @@
     "path": "/v1/zhihu/pins/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/pins/get/"
   },
@@ -3493,10 +3392,7 @@
     "params": [
       "query",
       "type",
-      "sort",
-      "cursor",
-      "view",
-      "fields"
+      "sort"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/posts/search/"
   },
@@ -3508,9 +3404,7 @@
     "path": "/v1/zhihu/questions/answers/list",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/questions/answers/list/"
   },
@@ -3522,11 +3416,21 @@
     "path": "/v1/zhihu/questions/get",
     "params": [
       "id",
-      "url",
-      "view",
-      "fields"
+      "url"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/questions/get/"
+  },
+  {
+    "id": "zhihu.topics.search",
+    "platform": "zhihu",
+    "name": "知乎话题搜索",
+    "title": "Zhihu topic search",
+    "path": "/v1/zhihu/topics/search",
+    "params": [
+      "query",
+      "cursor"
+    ],
+    "doc": "https://onefeedapi.com/zh/apis/zhihu/topics/search/"
   },
   {
     "id": "zhihu.trends.list",
@@ -3535,9 +3439,7 @@
     "title": "Zhihu hot list",
     "path": "/v1/zhihu/trends/list",
     "params": [
-      "board",
-      "view",
-      "fields"
+      "board"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/trends/list/"
   },
@@ -3548,10 +3450,7 @@
     "title": "Zhihu user answers",
     "path": "/v1/zhihu/users/answers/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/users/answers/list/"
   },
@@ -3562,10 +3461,7 @@
     "title": "Zhihu user articles",
     "path": "/v1/zhihu/users/articles/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/users/articles/list/"
   },
@@ -3576,10 +3472,7 @@
     "title": "Zhihu user followers",
     "path": "/v1/zhihu/users/followers/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/users/followers/list/"
   },
@@ -3590,9 +3483,7 @@
     "title": "Zhihu user profile",
     "path": "/v1/zhihu/users/get",
     "params": [
-      "username",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/users/get/"
   },
@@ -3603,10 +3494,7 @@
     "title": "Zhihu user pins",
     "path": "/v1/zhihu/users/pins/list",
     "params": [
-      "username",
-      "cursor",
-      "view",
-      "fields"
+      "username"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/users/pins/list/"
   },
@@ -3617,10 +3505,7 @@
     "title": "Zhihu user search",
     "path": "/v1/zhihu/users/search",
     "params": [
-      "query",
-      "cursor",
-      "view",
-      "fields"
+      "query"
     ],
     "doc": "https://onefeedapi.com/zh/apis/zhihu/users/search/"
   }

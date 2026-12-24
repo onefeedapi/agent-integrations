@@ -27,7 +27,7 @@
       "get": {
         "operationId": "xiaohongshu_notes_search",
         "summary": "Xiaohongshu note search",
-        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "description": "One paid page. Confirm spend first. Successful empty pages may use credits. Failed requests are free. Never retry automatically.",
         "parameters": [
           {
             "name": "query",
@@ -90,7 +90,7 @@
       "get": {
         "operationId": "douyin_videos_search",
         "summary": "Douyin video search",
-        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "description": "One paid page. Confirm spend first. Successful empty pages may use credits. Failed requests are free. Never retry automatically.",
         "parameters": [
           {
             "name": "query",
@@ -153,7 +153,7 @@
       "get": {
         "operationId": "douyin_trends_list",
         "summary": "Douyin hot search board",
-        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "description": "One paid page. Confirm spend first. Successful empty pages may use credits. Failed requests are free. Never retry automatically.",
         "parameters": [
           {
             "name": "X-Max-Price",
@@ -206,7 +206,7 @@
       "get": {
         "operationId": "xiaohongshu_notes_comments_list",
         "summary": "Xiaohongshu note comments",
-        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "description": "One paid page. Confirm spend first. Successful empty pages may use credits. Failed requests are free. Never retry automatically.",
         "parameters": [
           {
             "name": "id",
@@ -269,7 +269,7 @@
       "get": {
         "operationId": "wechat_mp_accounts_articles_list",
         "summary": "WeChat Official Account articles",
-        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "description": "One paid page. Confirm spend first. Successful empty pages may use credits. Failed requests are free. Never retry automatically.",
         "parameters": [
           {
             "name": "id",
@@ -332,7 +332,7 @@
       "get": {
         "operationId": "douyin_xingtu_creators_search",
         "summary": "Douyin Xingtu creator search",
-        "description": "One paid page. Confirm spend first. Empty results and some errors may be billed. Never retry automatically.",
+        "description": "One paid page. Confirm spend first. Successful empty pages may use credits. Failed requests are free. Never retry automatically.",
         "parameters": [
           {
             "name": "query",

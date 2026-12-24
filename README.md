@@ -1,5 +1,9 @@
 # WorkBuddy 小红书评论分析与社媒工作流 · Analyze RedNote comments with WorkBuddy, Dify and n8n
 
+OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 296 项接口，覆盖 22 个平台。可先查看[实时价格](https://onefeedapi.com/zh/pricing/)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
+
+Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 platforms and 296 operations. Check [live prices](https://onefeedapi.com/pricing/) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.
+
 [中文教程](README.zh-CN.md) · [English guide](README.en.md)
 
 [免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations&utm_content=readme_en)
@@ -19,7 +23,7 @@ For a product FAQ, start with one note and combine the saved pages before labeli
 
 用 Python 从笔记链接分页读取一级评论，或将已保存的 JSON 导入 n8n。下载示例 CSV，核对重复编号对统计结果的影响。
 
-[社媒接口查找器 · API Finder](https://onefeedapi.github.io/agent-integrations/) · [Postman 253 项 GET 请求](postman/) · [Open WebUI 工具](openwebui/) · [Streamlit 分析看板](streamlit/)
+[社媒接口查找器 · API Finder](https://onefeedapi.github.io/agent-integrations/) · [Postman GET 请求示例集](postman/) · [Open WebUI 工具](openwebui/) · [Streamlit 分析看板](streamlit/)
 
 查找器和示例分析无需密钥。Postman 实时请求可能计费。静态目录也可用 [Hugging Face Spaces](docs/) 部署。
 
@@ -52,7 +56,7 @@ For a product FAQ, start with one note and combine the saved pages before labeli
 
 ## 费用和隐私
 
-仅用公开关键词、账号或作品编号。不要提交客户名单、私信或密钥。查询参数会发送给 OneFeedAPI 并可能记录在用量日志中。真实请求按次计费，空结果和部分失败也可能计费。每个新页面使用独立的幂等标识，24 小时内完全相同的重放才可复用。关闭自动重试，超时先核对账本。每次限价不能代替总预算，在工作流外层设置总额和人工确认节点。技能指令不能强制阻止模型操作。切勿把共用密钥放进公开机器人。
+仅用公开关键词、账号或作品编号。不要提交客户名单、私信或密钥。查询参数会发送给 OneFeedAPI 并可能记录在用量日志中。真实请求按次计费，失败请求不扣费，成功返回空列表可能计费。每个新页面使用独立的幂等标识，24 小时内完全相同的重放才可复用。关闭自动重试，超时先核对账本。每次限价不能代替总预算，在工作流外层设置总额和人工确认节点。技能指令不能强制阻止模型操作。切勿把共用密钥放进公开机器人。
 
 ## 如何让智能体查小红书笔记评论？如何控制费用？
 

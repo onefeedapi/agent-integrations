@@ -18,7 +18,7 @@ cd xiaohongshu-comment-export
 python3 export.py --demo --out offline
 python3 export.py --dry-run --id NOTE_ID --max-pages 2 --max-price 0.02 --max-budget 0.04</pre>
 <p>准备实时导出时，先运行 <code>python3 -m pip install onefeedapi</code>，在本机环境变量 <code>ONEFEED_API_KEY</code> 中配置密钥。把 <code>--id NOTE_ID</code> 换成真实编号或 <code>--url "完整笔记链接"</code>，指定未使用过的输出目录，例如 <code>--out export01</code>。</p>
-<p>示例最多取两页，每页限价 $0.02，总预算 $0.04。限价由你设置，实际单价请查<a href="https://onefeedapi.com/zh/apis/xiaohongshu/notes/comments/list/">评论接口价目</a>。确认费用后才把 <code>--dry-run</code> 改成 <code>--live</code>。每次翻页都是新请求，空页和部分异常也可能计费。</p>
+<p>示例最多取两页，每页限价 $0.02，总预算 $0.04。限价由你设置，实际单价请查<a href="https://onefeedapi.com/zh/apis/xiaohongshu/notes/comments/list/">评论接口价目</a>。确认费用后才把 <code>--dry-run</code> 改成 <code>--live</code>。每次翻页都是新请求，失败请求不扣费，成功返回空列表可能计费。</p>
 <h2 id="flow">用 n8n 将多页 JSON 合并为 CSV</h2>
 <ol class="steps"><li>下载上方工作流，在 n8n 选择 Import from File。手动执行后，打开 Analyze 节点的 Binary 标签，下载 <code>comments.csv</code>。样例使用虚构数据，不会请求接口。</li>
 <li>处理自己的数据时，用上一步的输出替换 Sample 节点。每页作为一个条目，同一次执行把所有页传给 Analyze。每页需要 <code>code</code> 为 <code>ok</code>，并在 <code>data.items</code> 中提供字符串类型的 <code>id</code> 和非空 <code>text</code>。<a download href="pages.json">查看两页 JSON</a>。</li>
@@ -37,7 +37,7 @@ cd xiaohongshu-comment-export
 python3 export.py --demo --out offline
 python3 export.py --dry-run --id NOTE_ID --max-pages 2 --max-price 0.02 --max-budget 0.04</pre>
 <p>The first Python command creates <code>offline/rows.csv</code> from a bundled fixture. The second checks your spending limits. Neither needs a key. For live use, run <code>python3 -m pip install onefeedapi</code>, set <code>ONEFEED_API_KEY</code> locally, then supply a note ID or replace <code>--id NOTE_ID</code> with <code>--url "FULL_NOTE_URL"</code>. Add a fresh output directory such as <code>--out export01</code>.</p>
-<p>The example caps each request at $0.02 and both pages together at $0.04. Check <a href="https://onefeedapi.com/apis/xiaohongshu/notes/comments/list/">current rates</a> before replacing <code>--dry-run</code> with <code>--live</code>. Each page is a separate request. Empty results and some errors may incur charges.</p>
+<p>The example caps each request at $0.02 and both pages together at $0.04. Check <a href="https://onefeedapi.com/apis/xiaohongshu/notes/comments/list/">current rates</a> before replacing <code>--dry-run</code> with <code>--live</code>. Each page is a separate request. Successful empty pages may use credits. Failed requests are free.</p>
 <h2 id="n8n">Merge saved JSON pages with n8n</h2>
 <ol class="steps"><li>Choose Import from File, select the workflow and run it manually. Open Analyze → Binary to download comments.csv. The fictional example makes no API calls.</li><li>Replace Sample with one item per page, all in the same execution. Each page needs <code>code</code> set to <code>ok</code> and a <code>data.items</code> array with string IDs and nonempty text. <a href="pages.json" download>Inspect the two example pages</a>.</li><li>In Excel choose Data → From Text/CSV, select UTF-8 and import id as text to preserve long IDs. Review the text for personal details before sharing.</li></ol>
 <h2 id="api">How does API pagination work?</h2>

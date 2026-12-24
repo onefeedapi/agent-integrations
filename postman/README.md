@@ -6,7 +6,7 @@ Open Example 1 and Example 2 under their respective requests without clicking Se
 
 [Download the collection](https://raw.githubusercontent.com/onefeedapi/agent-integrations/main/postman/OneFeedAPI.postman_collection.json) · [Pricing](https://onefeedapi.com/pricing/?utm_source=postman&utm_medium=guide)
 
-导入私人工作区即可浏览 21 个平台的 253 项 GET 接口。默认跳过请求。可选参数默认关闭，按文档选择必填组合。空结果和部分失败可能收费。请勿批量运行或在共享环境保存密钥。
+导入私人工作区即可浏览收录的 253 项 GET 请求示例（非全部接口）。默认跳过请求。可选参数默认关闭，按文档选择必填组合。失败请求不扣费，成功返回空列表可能计费。请勿批量运行或在共享环境保存密钥。
 
 1. Import the JSON into a private workspace in Postman Desktop. Use a client with Vault and pm.execution.skipRequest support.
 2. Browse without a key. For a paid request only, create a local Vault secret named onefeedapi restricted to onefeedapi.com. Never publish credentials.

@@ -1,5 +1,7 @@
 # WorkBuddy 小红书评论分析与社媒工作流
 
+[WorkBuddy 本地练习与验收数据 / Three saved JSON examples](workbuddy/examples/README.md)
+
 [English](README.en.md) · [OneFeedAPI](README.md)
 
 要判断买家在问什么，先选一篇笔记，按评论编号合并已有分页，再统计问题。在随附的背包案例中，两页共 8 行，去掉重复编号 101 和 102 后只剩 6 条，发货咨询从 4 行降为 2 条。

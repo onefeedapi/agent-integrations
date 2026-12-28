@@ -1,5 +1,7 @@
 # Analyze RedNote comments with WorkBuddy, Dify and n8n
 
+[WorkBuddy 本地练习与验收数据 / Three saved JSON examples](workbuddy/examples/README.md)
+
 [简体中文](README.zh-CN.md) · [OneFeedAPI](README.md)
 
 For a product FAQ, start with one note and combine the saved pages before labeling questions. In the backpack example, removing IDs 101 and 102 on their second appearance cuts eight rows to six and four shipping questions to two.

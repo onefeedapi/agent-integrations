@@ -1,5 +1,7 @@
 # WorkBuddy 小红书评论分析与社媒工作流 · Analyze RedNote comments with WorkBuddy, Dify and n8n
 
+[WorkBuddy 本地练习与验收数据 / Three saved JSON examples](workbuddy/examples/README.md)
+
 OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 296 项接口，覆盖 22 个平台。可先查看[实时价格](https://onefeedapi.com/zh/pricing/)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
 
 Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 platforms and 296 operations. Check [live prices](https://onefeedapi.com/pricing/) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.

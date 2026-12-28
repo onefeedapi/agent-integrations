@@ -1,0 +1,21 @@
+{
+  "budget": 5000,
+  "currency": "CNY",
+  "deliverable": "视频",
+  "data": {
+    "item": {
+      "currency": "CNY",
+      "rates": [
+        {
+          "name": "图文",
+          "amount": 3200
+        },
+        {
+          "name": "视频",
+          "amount": 5400,
+          "open": true
+        }
+      ]
+    }
+  }
+}

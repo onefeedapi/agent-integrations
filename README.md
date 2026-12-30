@@ -2,9 +2,9 @@
 
 [WorkBuddy 本地练习与验收数据 / Three saved JSON examples](workbuddy/examples/README.md)
 
-OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 296 项接口，覆盖 22 个平台。可先查看[实时价格](https://onefeedapi.com/zh/pricing/)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
+OneFeedAPI 提供小红书笔记搜索、抖音热榜和微信公众号文章查询等 296 项接口，覆盖 22 个平台。可先查看[实时价格](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations)，再决定是否调用。请求失败不扣费。成功返回空列表可能计费，批量任务按成功子请求结算。
 
-Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 platforms and 296 operations. Check [live prices](https://onefeedapi.com/pricing/) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.
+Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 platforms and 296 operations. Check [live prices](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations) before making a request. Failed requests are free. Successful empty pages can cost credits. Batch jobs charge only for successful components.
 
 [中文教程](README.zh-CN.md) · [English guide](README.en.md)
 
@@ -31,7 +31,7 @@ For a product FAQ, start with one note and combine the saved pages before labeli
 
 [5 个离线分析场景 · Dify 和 n8n 模板](workflows/)
 
-[中文文档](https://onefeedapi.com/zh/docs/) · [MCP](https://onefeedapi.com/mcp/) · [定价](https://onefeedapi.com/zh/pricing/) · [控制台](https://onefeedapi.com/console/)
+[中文文档](https://onefeedapi.com/zh/docs/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations) · [MCP](https://onefeedapi.com/mcp/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations) · [定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations) · [控制台](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=agent-integrations)
 
 先试一句「只查小红书笔记搜索所需参数和费用，不执行付费请求」。下列为 OneFeedAPI 维护的社区接入包，市场审核和客户端兼容性需分别确认。
 
